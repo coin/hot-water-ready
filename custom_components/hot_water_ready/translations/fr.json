@@ -241,7 +241,8 @@
           "element_height": "Emplacement de la résistance",
           "middle_temperature_sensor": "Deuxième sonde, plus bas (facultatif)",
           "top_probe_height": "Hauteur de la sonde principale (facultatif)",
-          "middle_probe_height": "Hauteur de la deuxième sonde (facultatif)"
+          "middle_probe_height": "Hauteur de la deuxième sonde (facultatif)",
+          "relay_cooldown": "Laisser refroidir un relais chaud"
         },
         "data_description": {
           "keep_heating_gap_minutes": "Les horaires aussi proches partagent une seule plage et le chauffe-eau continue de chauffer, au lieu de laisser l'eau refroidir entre les deux.",
@@ -272,9 +273,28 @@
               "power_watts": "Seuil de puissance",
               "power_minutes": "Puissance anormale pendant"
             }
+          },
+          "relay_cooldown": {
+            "name": "Laisser refroidir un relais chaud",
+            "description": "Pour un relais qui indique sa propre température. Au-delà de la température de pause, la résistance est coupée, même en pleine chauffe, jusqu'à ce que le relais redescende à la température de reprise. La chauffe dure plus longtemps ; le démarrage est avancé à mesure que le chauffe-eau l'apprend.",
+            "data": {
+              "enabled": "Laisser refroidir le relais quand il chauffe",
+              "relay_temperature_sensor": "Température du relais lui-même",
+              "pause_temperature": "Pause à partir de",
+              "resume_temperature": "Reprise en dessous de"
+            },
+            "data_description": {
+              "enabled": "Désactivé par défaut. Nécessite un capteur de température du relais, que beaucoup de relais n'ont pas.",
+              "relay_temperature_sensor": "La température à l'intérieur du relais ou de l'interrupteur connecté, pas celle de l'eau.",
+              "resume_temperature": "Au moins 2 °C sous la température de pause, pour que la résistance ne s'allume et ne s'éteigne pas à chaque mesure."
+            }
           }
         }
       }
+    },
+    "error": {
+      "cooldown_needs_sensor": "Pour laisser refroidir le relais, il faut le capteur de température du relais.",
+      "cooldown_band": "La température de reprise doit être au moins 2 °C sous la température de pause."
     }
   },
   "exceptions": {

@@ -241,7 +241,8 @@
           "element_height": "Dónde está la resistencia",
           "middle_temperature_sensor": "Segunda sonda, más abajo (opcional)",
           "top_probe_height": "Altura de la sonda principal (opcional)",
-          "middle_probe_height": "Altura de la segunda sonda (opcional)"
+          "middle_probe_height": "Altura de la segunda sonda (opcional)",
+          "relay_cooldown": "Dejar enfriar un relé caliente"
         },
         "data_description": {
           "keep_heating_gap_minutes": "Las horas así de cercanas comparten una sola franja y el calentador sigue calentando, en lugar de dejar que el agua se enfríe entre ellas.",
@@ -272,9 +273,28 @@
               "power_watts": "Umbral de potencia",
               "power_minutes": "Potencia anómala durante"
             }
+          },
+          "relay_cooldown": {
+            "name": "Dejar enfriar un relé caliente",
+            "description": "Para un relé que informa de su propia temperatura. Por encima de la temperatura de pausa se apaga la resistencia, incluso en mitad del calentamiento, hasta que el relé baje a la temperatura de reanudación. El calentamiento tarda más; el inicio se adelanta a medida que el calentador lo aprende.",
+            "data": {
+              "enabled": "Dejar enfriar el relé cuando se calienta",
+              "relay_temperature_sensor": "Temperatura del propio relé",
+              "pause_temperature": "Pausar a partir de",
+              "resume_temperature": "Reanudar por debajo de"
+            },
+            "data_description": {
+              "enabled": "Desactivado por defecto. Necesita un sensor de temperatura del relé, que muchos relés no tienen.",
+              "relay_temperature_sensor": "La temperatura dentro del relé o del interruptor inteligente, no la del agua.",
+              "resume_temperature": "Al menos 2 °C por debajo de la temperatura de pausa, para que la resistencia no se encienda y apague con cada lectura."
+            }
           }
         }
       }
+    },
+    "error": {
+      "cooldown_needs_sensor": "Para dejar enfriar el relé hace falta el sensor de temperatura del propio relé.",
+      "cooldown_band": "La temperatura de reanudación debe quedar al menos 2 °C por debajo de la de pausa."
     }
   },
   "exceptions": {

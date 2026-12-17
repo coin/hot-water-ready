@@ -46,6 +46,7 @@ export const uk: Record<TextKey, string> = {
   "fault.probes_disagree": "Попередження: два датчики показують різне. Нагрів триває; див. Виправлення проблем.",
   "element.on": "Нагрівач увімкнено",
   "element.off": "Нагрівач вимкнено",
+  "element.resting": "Нагрів на паузі, доки реле охолоне",
   "element.drawing": "{state} · споживає {watts} W",
   "keep_hot.until": "Тримає гарячою до {time}",
   "keep_hot.title": "Тримати гарячою, коли готова",

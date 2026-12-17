@@ -241,7 +241,8 @@
           "element_height": "Hvor varmelegemet sidder",
           "middle_temperature_sensor": "Anden føler, længere nede (valgfri)",
           "top_probe_height": "Hovedfølerens højde (valgfri)",
-          "middle_probe_height": "Den anden følers højde (valgfri)"
+          "middle_probe_height": "Den anden følers højde (valgfri)",
+          "relay_cooldown": "Lad et varmt relæ køle af"
         },
         "data_description": {
           "keep_heating_gap_minutes": "Klartider, der ligger så tæt, deler ét vindue, og vandvarmeren bliver ved med at varme i stedet for at lade vandet køle af ind imellem.",
@@ -272,9 +273,28 @@
               "power_watts": "Effektgrænse",
               "power_minutes": "Uventet effekt i"
             }
+          },
+          "relay_cooldown": {
+            "name": "Lad et varmt relæ køle af",
+            "description": "Til et relæ, der melder sin egen temperatur. Over pausetemperaturen slukkes elementet, også midt i opvarmningen, indtil relæet er kølet ned til genoptagelsestemperaturen. Opvarmningen tager længere tid; starten rykkes frem, når vandvarmeren har lært det.",
+            "data": {
+              "enabled": "Lad relæet køle af, når det bliver varmt",
+              "relay_temperature_sensor": "Relæets egen temperatur",
+              "pause_temperature": "Pause fra",
+              "resume_temperature": "Genoptag under"
+            },
+            "data_description": {
+              "enabled": "Slået fra som standard. Kræver en temperatursensor til relæet, som mange relæer ikke har.",
+              "relay_temperature_sensor": "Temperaturen inde i relæet eller den smarte kontakt, ikke vandets.",
+              "resume_temperature": "Mindst 2 °C under pausetemperaturen, så elementet ikke tænder og slukker ved hver måling."
+            }
           }
         }
       }
+    },
+    "error": {
+      "cooldown_needs_sensor": "For at lade relæet køle af kræves relæets temperatursensor.",
+      "cooldown_band": "Genoptagelsestemperaturen skal være mindst 2 °C under pausetemperaturen."
     }
   },
   "exceptions": {

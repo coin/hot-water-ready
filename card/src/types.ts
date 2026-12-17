@@ -99,6 +99,8 @@ export interface HeaterSnapshot {
   heat_now_blocked: boolean;
   /** Whether the relay or thermostat says the element is heating; null when it cannot tell. */
   element_on: boolean | null;
+  /** The element is off only so a hot relay can cool down (decision 18); null when hidden. */
+  relay_resting?: boolean | null;
   /** What the element draws now, from the power sensor; null without one. */
   power_w: number | null;
   /** Off: the heater is run by hand. */

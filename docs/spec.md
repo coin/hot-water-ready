@@ -58,6 +58,8 @@ Chosen in the setup flow; the heater setup changes with *Reconfigure*, the rest 
 - Who may switch off the heating for everyone; whether "ready" replaces "heating" on phones.
 - Fault recipients (default every admin).
 - Advanced, collapsed: fault thresholds (defaults in 4.8).
+- Resting a hot relay, collapsed, off by default: the relay's own temperature sensor and the pause
+  and resume temperatures (default 70 °C and 60 °C, at least 2 °C apart) (4.11).
 
 On Home Assistant 2026.10 the flows use a menu or a second step where 2026.11 could hide fields
 with `visible` (see 8).
@@ -201,6 +203,16 @@ editable in the advanced options.
 
 Requests, messages sent and open windows are saved in the integration's storage and resumed
 after a restart; a request past its time limit is dropped with a message to the person.
+
+### 4.11 Resting a hot relay
+
+Optional, and only with a sensor for the relay's own temperature
+([decision 18](decisions/0018-relay-cooldown.md)). When the relay reaches the pause temperature
+the element is switched off, even in the middle of heating, and switched on again once the relay
+is down to the resume temperature; in between it keeps doing what it was doing. An unknown relay
+temperature never holds the heater back. The status stays "heating" and the card says the heater
+is paused while the relay cools. A rest is part of the heating run the rate is learned from, so
+the lead grows to match. Not saved: after a restart the relay's temperature is read again.
 
 ## 5. What Home Assistant shows
 

@@ -46,6 +46,7 @@ export const fr: Record<TextKey, string> = {
   "fault.probes_disagree": "Avertissement : les deux sondes ne concordent pas. La chauffe continue ; voir Corrections.",
   "element.on": "Résistance allumée",
   "element.off": "Résistance éteinte",
+  "element.resting": "Chauffe en pause pendant que le relais refroidit",
   "element.drawing": "{state} · consomme {watts} W",
   "keep_hot.until": "Maintenue chaude jusqu'à {time}",
   "keep_hot.title": "Garder chaude une fois prête",

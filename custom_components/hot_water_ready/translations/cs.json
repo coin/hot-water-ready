@@ -241,7 +241,8 @@
           "element_height": "Kde je topné těleso",
           "middle_temperature_sensor": "Druhé čidlo, níže (volitelné)",
           "top_probe_height": "Výška hlavního čidla (volitelné)",
-          "middle_probe_height": "Výška druhého čidla (volitelné)"
+          "middle_probe_height": "Výška druhého čidla (volitelné)",
+          "relay_cooldown": "Nechat horké relé vychladnout"
         },
         "data_description": {
           "keep_heating_gap_minutes": "Časy připravenosti takto blízko sebe sdílejí jedno okno a ohřívač topí bez přestávky, místo aby voda mezi nimi vychladla.",
@@ -272,9 +273,28 @@
               "power_watts": "Práh příkonu",
               "power_minutes": "Neočekávaný příkon po dobu"
             }
+          },
+          "relay_cooldown": {
+            "name": "Nechat horké relé vychladnout",
+            "description": "Pro relé, které hlásí vlastní teplotu. Nad teplotou pauzy se topné těleso vypne, i uprostřed ohřevu, dokud relé nevychladne na teplotu obnovení. Ohřev trvá déle; začátek se posune dříve, jakmile se to ohřívač naučí.",
+            "data": {
+              "enabled": "Nechat relé vychladnout, když se zahřeje",
+              "relay_temperature_sensor": "Vlastní teplota relé",
+              "pause_temperature": "Pauza od",
+              "resume_temperature": "Obnovit pod"
+            },
+            "data_description": {
+              "enabled": "Ve výchozím stavu vypnuto. Vyžaduje čidlo teploty relé, které mnoho relé nemá.",
+              "relay_temperature_sensor": "Teplota uvnitř relé nebo chytrého spínače, ne teplota vody.",
+              "resume_temperature": "Alespoň o 2 °C pod teplotou pauzy, aby se těleso nespínalo při každém měření."
+            }
           }
         }
       }
+    },
+    "error": {
+      "cooldown_needs_sensor": "K chlazení relé je potřeba čidlo teploty relé.",
+      "cooldown_band": "Teplota obnovení musí být alespoň o 2 °C nižší než teplota pauzy."
     }
   },
   "exceptions": {

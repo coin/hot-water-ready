@@ -241,7 +241,8 @@
           "element_height": "Dove si trova la resistenza",
           "middle_temperature_sensor": "Seconda sonda, più in basso (facoltativo)",
           "top_probe_height": "Altezza della sonda principale (facoltativo)",
-          "middle_probe_height": "Altezza della seconda sonda (facoltativo)"
+          "middle_probe_height": "Altezza della seconda sonda (facoltativo)",
+          "relay_cooldown": "Far raffreddare un relè caldo"
         },
         "data_description": {
           "keep_heating_gap_minutes": "Gli orari così vicini condividono un'unica finestra e lo scaldacqua continua a scaldare, invece di lasciare raffreddare l'acqua nel frattempo.",
@@ -272,9 +273,28 @@
               "power_watts": "Soglia di potenza",
               "power_minutes": "Potenza anomala per"
             }
+          },
+          "relay_cooldown": {
+            "name": "Far raffreddare un relè caldo",
+            "description": "Per un relè che riporta la propria temperatura. Oltre la temperatura di pausa la resistenza viene spenta, anche a metà riscaldamento, finché il relè non scende alla temperatura di ripresa. Il riscaldamento dura di più; l'avvio viene anticipato man mano che lo scaldabagno lo impara.",
+            "data": {
+              "enabled": "Far raffreddare il relè quando si scalda",
+              "relay_temperature_sensor": "Temperatura del relè stesso",
+              "pause_temperature": "Pausa da",
+              "resume_temperature": "Riprendi sotto"
+            },
+            "data_description": {
+              "enabled": "Disattivato per impostazione predefinita. Serve un sensore di temperatura del relè, che molti relè non hanno.",
+              "relay_temperature_sensor": "La temperatura all'interno del relè o dell'interruttore smart, non quella dell'acqua.",
+              "resume_temperature": "Almeno 2 °C sotto la temperatura di pausa, così la resistenza non si accende e spegne a ogni lettura."
+            }
           }
         }
       }
+    },
+    "error": {
+      "cooldown_needs_sensor": "Per far raffreddare il relè serve il sensore di temperatura del relè.",
+      "cooldown_band": "La temperatura di ripresa deve essere almeno 2 °C sotto quella di pausa."
     }
   },
   "exceptions": {

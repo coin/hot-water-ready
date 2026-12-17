@@ -237,6 +237,23 @@ off points at a stuck relay, which the integration cannot switch off itself: che
 heating that behaves normally. For a thermostat that does not say when it is heating, that check and the "draws
 nothing" check are skipped; the settings sheet says so.
 
+## Resting a hot relay
+
+A smart relay carrying a large element for a long time can run very hot inside. If yours reports
+its own temperature, the heater can let it rest: in the options, open **Rest a hot relay**, switch
+it on, pick the relay's temperature sensor and two temperatures. When the relay reaches the pause
+temperature (default 70 °C) the heater switches the element off, even in the middle of heating,
+and switches it on again once the relay is down to the resume temperature (default 60 °C). The
+two must be at least 2 °C apart.
+
+It is off by default and needs that sensor. Heating takes longer while the relay rests; the time
+it learns to start includes the rests, so after a few heatings the water is ready on time again.
+The status stays *heating* and the card says the heater is paused while the relay cools. A relay
+that stops reporting its temperature never holds the water back.
+
+This lowers the relay's average heat. Taking the element's current off the relay altogether, with
+a contactor, is the fix without that compromise.
+
 ## Entities
 
 | On | Entities |

@@ -58,6 +58,7 @@ async def async_get_config_entry_diagnostics(
             "status": heater.status.value,
             "automatic": heater.automatic,
             "faults": sorted(heater.faults),
+            "relay_resting": heater.relay_resting,
             "rate_used": heater.rate,
             "learned_rate": heater.learned_rate,
             "solar_aware": heater.solar_aware,

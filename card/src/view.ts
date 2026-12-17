@@ -185,6 +185,7 @@ function sublineOf(heater: HeaterSnapshot, context: ViewContext): string {
 
 function elementOf(heater: HeaterSnapshot, language: string): string {
   if (heater.element_on === null) return "";
+  if (heater.relay_resting) return localize(language, "element.resting");
   const state = localize(language, heater.element_on ? "element.on" : "element.off");
   if (heater.power_w === null) return state;
   return localize(language, "element.drawing", { state, watts: formatNumber(heater.power_w, language, 0) });

@@ -46,6 +46,7 @@ export const ru: Record<TextKey, string> = {
   "fault.probes_disagree": "Предупреждение: показания двух датчиков расходятся. Нагрев продолжается; см. «Устранение проблем».",
   "element.on": "Водонагреватель включён",
   "element.off": "Водонагреватель выключен",
+  "element.resting": "Нагрев на паузе, пока реле остывает",
   "element.drawing": "{state} · потребляет {watts} Вт",
   "keep_hot.until": "Вода держится горячей до {time}",
   "keep_hot.title": "Держать горячей после готовности",

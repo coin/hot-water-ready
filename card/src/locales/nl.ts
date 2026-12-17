@@ -46,6 +46,7 @@ export const nl: Record<TextKey, string> = {
   "fault.probes_disagree": "Waarschuwing: de twee voelers komen niet overeen. Het verwarmen gaat door; zie Reparaties.",
   "element.on": "Element aan",
   "element.off": "Element uit",
+  "element.resting": "Element gepauzeerd terwijl het relais afkoelt",
   "element.drawing": "{state} · verbruikt {watts} W",
   "keep_hot.until": "Warm gehouden tot {time}",
   "keep_hot.title": "Warm houden als het klaar is",

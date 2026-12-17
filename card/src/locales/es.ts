@@ -46,6 +46,7 @@ export const es: Record<TextKey, string> = {
   "fault.probes_disagree": "Aviso: las dos sondas no coinciden. El calentamiento continúa; consulta Reparaciones.",
   "element.on": "Resistencia encendida",
   "element.off": "Resistencia apagada",
+  "element.resting": "Resistencia en pausa mientras el relé se enfría",
   "element.drawing": "{state} · consumiendo {watts} W",
   "keep_hot.until": "Manteniendo caliente hasta las {time}",
   "keep_hot.title": "Mantener caliente cuando esté lista",

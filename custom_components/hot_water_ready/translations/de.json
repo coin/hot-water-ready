@@ -241,7 +241,8 @@
           "element_height": "Wo der Heizstab sitzt",
           "middle_temperature_sensor": "Zweiter Fühler, weiter unten (optional)",
           "top_probe_height": "Höhe des Hauptfühlers (optional)",
-          "middle_probe_height": "Höhe des zweiten Fühlers (optional)"
+          "middle_probe_height": "Höhe des zweiten Fühlers (optional)",
+          "relay_cooldown": "Heißes Relais abkühlen lassen"
         },
         "data_description": {
           "keep_heating_gap_minutes": "So nah beieinanderliegende Bereitzeiten teilen sich ein Fenster, und der Boiler heizt durch, statt das Wasser dazwischen abkühlen zu lassen.",
@@ -272,9 +273,28 @@
               "power_watts": "Leistungsschwelle",
               "power_minutes": "Unpassende Leistung seit"
             }
+          },
+          "relay_cooldown": {
+            "name": "Heißes Relais abkühlen lassen",
+            "description": "Für ein Relais, das seine eigene Temperatur meldet. Ab der Pausentemperatur wird das Heizelement ausgeschaltet, auch mitten im Aufheizen, bis das Relais wieder auf die Fortsetzungstemperatur abgekühlt ist. Das Aufheizen dauert länger; der Start rückt nach vorn, sobald der Boiler es gelernt hat.",
+            "data": {
+              "enabled": "Relais bei Hitze abkühlen lassen",
+              "relay_temperature_sensor": "Eigene Temperatur des Relais",
+              "pause_temperature": "Pause ab",
+              "resume_temperature": "Fortsetzen unter"
+            },
+            "data_description": {
+              "enabled": "Standardmäßig aus. Braucht einen Temperatursensor des Relais, den viele Relais nicht haben.",
+              "relay_temperature_sensor": "Die Temperatur im Relais oder Smart-Schalter, nicht die des Wassers.",
+              "resume_temperature": "Mindestens 2 °C unter der Pausentemperatur, damit das Heizelement nicht bei jedem Messwert schaltet."
+            }
           }
         }
       }
+    },
+    "error": {
+      "cooldown_needs_sensor": "Zum Abkühlen des Relais wird der Temperatursensor des Relais benötigt.",
+      "cooldown_band": "Die Fortsetzungstemperatur muss mindestens 2 °C unter der Pausentemperatur liegen."
     }
   },
   "exceptions": {

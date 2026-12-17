@@ -241,7 +241,8 @@
           "element_height": "Hvor elementet sitter",
           "middle_temperature_sensor": "Andre føler, lenger ned (valgfritt)",
           "top_probe_height": "Høyden på hovedføleren (valgfritt)",
-          "middle_probe_height": "Høyden på den andre føleren (valgfritt)"
+          "middle_probe_height": "Høyden på den andre føleren (valgfritt)",
+          "relay_cooldown": "La et varmt relé kjøle seg ned"
         },
         "data_description": {
           "keep_heating_gap_minutes": "Klartider så nær hverandre deler ett vindu, og berederen fortsetter å varme i stedet for å la vannet kjøles ned imellom.",
@@ -272,9 +273,28 @@
               "power_watts": "Effektgrense",
               "power_minutes": "Uventet effekt i"
             }
+          },
+          "relay_cooldown": {
+            "name": "La et varmt relé kjøle seg ned",
+            "description": "For et relé som rapporterer sin egen temperatur. Over pausetemperaturen slås elementet av, også midt i oppvarmingen, til reléet har kjølt seg ned til gjenopptakstemperaturen. Oppvarmingen tar lengre tid; starten flyttes tidligere når varmtvannsberederen har lært det.",
+            "data": {
+              "enabled": "La reléet kjøle seg ned når det blir varmt",
+              "relay_temperature_sensor": "Reléets egen temperatur",
+              "pause_temperature": "Pause fra",
+              "resume_temperature": "Gjenoppta under"
+            },
+            "data_description": {
+              "enabled": "Av som standard. Krever en temperatursensor for reléet, noe mange reléer ikke har.",
+              "relay_temperature_sensor": "Temperaturen inne i reléet eller den smarte bryteren, ikke vannets.",
+              "resume_temperature": "Minst 2 °C under pausetemperaturen, slik at elementet ikke slår av og på ved hver måling."
+            }
           }
         }
       }
+    },
+    "error": {
+      "cooldown_needs_sensor": "For å la reléet kjøle seg ned trengs reléets temperatursensor.",
+      "cooldown_band": "Gjenopptakstemperaturen må være minst 2 °C under pausetemperaturen."
     }
   },
   "exceptions": {

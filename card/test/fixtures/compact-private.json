@@ -62,6 +62,7 @@
       "not_rising_checked": true,
       "power_w": 2739.0,
       "ready_in_minutes": 28,
+      "relay_resting": false,
       "settings": {
         "rate": {
           "default": 7.0,
@@ -155,6 +156,7 @@
       "not_rising_checked": true,
       "power_w": null,
       "ready_in_minutes": null,
+      "relay_resting": null,
       "settings": null,
       "solar_aware": false,
       "status": "waiting",
@@ -245,6 +247,7 @@
       "not_rising_checked": true,
       "power_w": 2739.0,
       "ready_in_minutes": 32,
+      "relay_resting": false,
       "settings": {
         "rate": {
           "default": 7.0,
@@ -372,6 +375,7 @@
       "not_rising_checked": true,
       "power_w": null,
       "ready_in_minutes": null,
+      "relay_resting": null,
       "settings": null,
       "solar_aware": false,
       "status": "waiting",
@@ -482,6 +486,7 @@
       "not_rising_checked": true,
       "power_w": 2739.0,
       "ready_in_minutes": 32,
+      "relay_resting": false,
       "settings": {
         "rate": {
           "default": 7.0,
@@ -638,6 +643,7 @@
       "not_rising_checked": true,
       "power_w": null,
       "ready_in_minutes": 32,
+      "relay_resting": null,
       "settings": null,
       "solar_aware": false,
       "status": "heating",

@@ -150,6 +150,13 @@ describe("heaterView", () => {
     expect(heaterView({ ...cold, element_on: true, power_w: null }, pt).element).toBe("Resistência ligada");
   });
 
+  it("says the heater is paused, not just off, while a hot relay cools down (18)", () => {
+    const resting = { ...cold, status: "heating" as const, element_on: false, relay_resting: true };
+    expect(heaterView(resting, pt).element).toBe("Resistência em pausa enquanto o relé arrefece");
+    expect(heaterView(resting, en).element).toBe("Heater paused while the relay cools down");
+    expect(heaterView({ ...resting, relay_resting: false }, pt).element).toBe("Resistência desligada · a consumir 0 W");
+  });
+
   it("shows no heater line when Home Assistant cannot tell whether it heats", () => {
     expect(heaterView({ ...cold, element_on: null, power_w: null }, pt).element).toBe("");
   });

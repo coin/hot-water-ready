@@ -46,6 +46,7 @@ export const zhHans: Record<TextKey, string> = {
   "fault.probes_disagree": "警告：两个探头读数不一致。加热继续进行；请查看“修复”。",
   "element.on": "加热管已开启",
   "element.off": "加热管已关闭",
+  "element.resting": "继电器降温中，加热已暂停",
   "element.drawing": "{state} · 功率 {watts} W",
   "keep_hot.until": "保温至 {time}",
   "keep_hot.title": "就绪后保温",

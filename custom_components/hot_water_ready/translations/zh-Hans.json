@@ -241,7 +241,8 @@
           "element_height": "加热管的位置",
           "middle_temperature_sensor": "第二个探头，位置较低（可选）",
           "top_probe_height": "主探头的高度（可选）",
-          "middle_probe_height": "第二个探头的高度（可选）"
+          "middle_probe_height": "第二个探头的高度（可选）",
+          "relay_cooldown": "让发热的继电器降温"
         },
         "data_description": {
           "keep_heating_gap_minutes": "间隔这么近的就绪时间会合并为一个时段，热水器持续加热，而不是让水在中间变凉。",
@@ -272,9 +273,28 @@
               "power_watts": "功率阈值",
               "power_minutes": "功率异常时长"
             }
+          },
+          "relay_cooldown": {
+            "name": "让发热的继电器降温",
+            "description": "适用于能报告自身温度的继电器。超过暂停温度时会关闭加热元件（即使正在加热），直到继电器降到恢复温度再重新开启。加热时间会变长；热水器学会后会提前开始。",
+            "data": {
+              "enabled": "继电器发热时让其降温",
+              "relay_temperature_sensor": "继电器自身温度",
+              "pause_temperature": "暂停温度",
+              "resume_temperature": "恢复温度"
+            },
+            "data_description": {
+              "enabled": "默认关闭。需要继电器的温度传感器，许多继电器没有。",
+              "relay_temperature_sensor": "继电器或智能开关内部的温度，不是水温。",
+              "resume_temperature": "至少比暂停温度低 2 °C，以免每次读数都开关加热元件。"
+            }
           }
         }
       }
+    },
+    "error": {
+      "cooldown_needs_sensor": "让继电器降温需要继电器自身的温度传感器。",
+      "cooldown_band": "恢复温度必须比暂停温度至少低 2 °C。"
     }
   },
   "exceptions": {

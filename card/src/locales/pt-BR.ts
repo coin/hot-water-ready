@@ -46,6 +46,7 @@ export const ptBR: Record<TextKey, string> = {
   "fault.probes_disagree": "Aviso: as duas sondas não concordam. O aquecimento continua; veja Reparos.",
   "element.on": "Resistência ligada",
   "element.off": "Resistência desligada",
+  "element.resting": "Resistência em pausa enquanto o relé esfria",
   "element.drawing": "{state} · consumindo {watts} W",
   "keep_hot.until": "Mantendo a água quente até as {time}",
   "keep_hot.title": "Manter quente depois de pronta",

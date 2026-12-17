@@ -241,7 +241,8 @@
           "element_height": "Var elementet sitter",
           "middle_temperature_sensor": "Andra givaren, längre ner (valfritt)",
           "top_probe_height": "Huvudgivarens höjd (valfritt)",
-          "middle_probe_height": "Andra givarens höjd (valfritt)"
+          "middle_probe_height": "Andra givarens höjd (valfritt)",
+          "relay_cooldown": "Låt ett varmt relä svalna"
         },
         "data_description": {
           "keep_heating_gap_minutes": "Klartider så här nära varandra delar ett fönster, och beredaren fortsätter värma i stället för att låta vattnet svalna emellan.",
@@ -272,9 +273,28 @@
               "power_watts": "Effekttröskel",
               "power_minutes": "Oväntad effekt i"
             }
+          },
+          "relay_cooldown": {
+            "name": "Låt ett varmt relä svalna",
+            "description": "För ett relä som rapporterar sin egen temperatur. Över paustemperaturen stängs elementet av, även mitt i uppvärmningen, tills reläet har svalnat till återupptagningstemperaturen. Uppvärmningen tar längre tid; starten flyttas tidigare när varmvattenberedaren har lärt sig det.",
+            "data": {
+              "enabled": "Låt reläet svalna när det blir varmt",
+              "relay_temperature_sensor": "Reläets egen temperatur",
+              "pause_temperature": "Pausa från",
+              "resume_temperature": "Återuppta under"
+            },
+            "data_description": {
+              "enabled": "Av som standard. Kräver en temperatursensor för reläet, vilket många reläer saknar.",
+              "relay_temperature_sensor": "Temperaturen inne i reläet eller den smarta brytaren, inte vattnets.",
+              "resume_temperature": "Minst 2 °C under paustemperaturen, så att elementet inte slår av och på vid varje mätning."
+            }
           }
         }
       }
+    },
+    "error": {
+      "cooldown_needs_sensor": "För att låta reläet svalna behövs reläets temperatursensor.",
+      "cooldown_band": "Återupptagningstemperaturen måste vara minst 2 °C under paustemperaturen."
     }
   },
   "exceptions": {

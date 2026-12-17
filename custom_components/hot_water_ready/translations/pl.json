@@ -241,7 +241,8 @@
           "element_height": "Gdzie jest grzałka",
           "middle_temperature_sensor": "Druga sonda, niżej (opcjonalnie)",
           "top_probe_height": "Wysokość głównej sondy (opcjonalnie)",
-          "middle_probe_height": "Wysokość drugiej sondy (opcjonalnie)"
+          "middle_probe_height": "Wysokość drugiej sondy (opcjonalnie)",
+          "relay_cooldown": "Chłodzenie gorącego przekaźnika"
         },
         "data_description": {
           "keep_heating_gap_minutes": "Godziny gotowości tak blisko siebie mają wspólne okno i podgrzewacz grzeje bez przerwy, zamiast pozwolić wodzie ostygnąć pomiędzy nimi.",
@@ -272,9 +273,28 @@
               "power_watts": "Próg mocy",
               "power_minutes": "Nieoczekiwana moc przez"
             }
+          },
+          "relay_cooldown": {
+            "name": "Chłodzenie gorącego przekaźnika",
+            "description": "Dla przekaźnika, który podaje własną temperaturę. Powyżej temperatury pauzy grzałka jest wyłączana, nawet w trakcie grzania, dopóki przekaźnik nie ostygnie do temperatury wznowienia. Grzanie trwa dłużej; start przesuwa się wcześniej, gdy podgrzewacz się tego nauczy.",
+            "data": {
+              "enabled": "Pozwól przekaźnikowi ostygnąć, gdy się nagrzeje",
+              "relay_temperature_sensor": "Temperatura samego przekaźnika",
+              "pause_temperature": "Pauza od",
+              "resume_temperature": "Wznów poniżej"
+            },
+            "data_description": {
+              "enabled": "Domyślnie wyłączone. Wymaga czujnika temperatury przekaźnika, którego wiele przekaźników nie ma.",
+              "relay_temperature_sensor": "Temperatura wewnątrz przekaźnika lub inteligentnego włącznika, nie wody.",
+              "resume_temperature": "Co najmniej 2 °C poniżej temperatury pauzy, aby grzałka nie przełączała się przy każdym odczycie."
+            }
           }
         }
       }
+    },
+    "error": {
+      "cooldown_needs_sensor": "Do chłodzenia przekaźnika potrzebny jest czujnik temperatury przekaźnika.",
+      "cooldown_band": "Temperatura wznowienia musi być co najmniej 2 °C niższa od temperatury pauzy."
     }
   },
   "exceptions": {

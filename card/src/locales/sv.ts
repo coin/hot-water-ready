@@ -46,6 +46,7 @@ export const sv: Record<TextKey, string> = {
   "fault.probes_disagree": "Varning: de två givarna visar olika. Uppvärmningen fortsätter; se Lagningar.",
   "element.on": "Beredaren på",
   "element.off": "Beredaren av",
+  "element.resting": "Elementet pausat medan reläet svalnar",
   "element.drawing": "{state} · drar {watts} W",
   "keep_hot.until": "Hålls varmt till kl. {time}",
   "keep_hot.title": "Håll varmt när det är klart",

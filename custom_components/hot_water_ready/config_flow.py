@@ -24,6 +24,7 @@ from .const import (
     CONF_ADVANCED,
     CONF_CLIMATE,
     CONF_COLOUR,
+    CONF_COOLDOWN_ENABLED,
     CONF_ELEMENT_HEIGHT,
     CONF_ELEMENT_WATTS,
     CONF_FAULT_RECIPIENTS,
@@ -35,9 +36,13 @@ from .const import (
     CONF_MIDDLE_PROBE_HEIGHT,
     CONF_MIDDLE_SENSOR,
     CONF_NOTIFY_TARGETS,
+    CONF_PAUSE_TEMPERATURE,
     CONF_PERSON,
     CONF_POWER_SENSOR,
     CONF_RECIPIENTS,
+    CONF_RELAY_COOLDOWN,
+    CONF_RELAY_TEMPERATURE_SENSOR,
+    CONF_RESUME_TEMPERATURE,
     CONF_RICH_NOTIFICATIONS,
     CONF_SOLAR_AWARE,
     CONF_SWITCH,
@@ -53,6 +58,13 @@ from .const import (
     SUBENTRY_MEMBER,
 )
 from .core.controller import MAX_KEEP_HOT_MINUTES, Settings
+from .core.cooldown import (
+    DEFAULT_PAUSE,
+    DEFAULT_RESUME,
+    MAX_TEMPERATURE as MAX_RELAY_TEMPERATURE,
+    MIN_TEMPERATURE as MIN_RELAY_TEMPERATURE,
+    band_is_valid,
+)
 from .core.faults import FaultSettings
 from .core.rate import ELEMENT_HEIGHTS, MAX_MANUAL_RATE, MIN_MANUAL_RATE
 
@@ -332,12 +344,51 @@ def _threshold_fields(current: dict[str, Any]) -> dict[Any, Any]:
     }
 
 
+def _cooldown_fields(current: dict[str, Any]) -> dict[Any, Any]:
+    """Resting a hot relay (decision 18): off unless chosen, and only with the relay's sensor."""
+    return {
+        probatio.Required(
+            CONF_COOLDOWN_ENABLED, default=bool(current.get(CONF_COOLDOWN_ENABLED, False))
+        ): selector.BooleanSelector(),
+        probatio.Optional(
+            CONF_RELAY_TEMPERATURE_SENSOR,
+            description={"suggested_value": current.get(CONF_RELAY_TEMPERATURE_SENSOR)},
+        ): selector.EntitySelector(
+            selector.EntitySelectorConfig(
+                domain="sensor", device_class=SensorDeviceClass.TEMPERATURE
+            )
+        ),
+        probatio.Required(
+            CONF_PAUSE_TEMPERATURE, default=current.get(CONF_PAUSE_TEMPERATURE, DEFAULT_PAUSE)
+        ): _box(MIN_RELAY_TEMPERATURE, MAX_RELAY_TEMPERATURE, 1, "°C"),
+        probatio.Required(
+            CONF_RESUME_TEMPERATURE, default=current.get(CONF_RESUME_TEMPERATURE, DEFAULT_RESUME)
+        ): _box(MIN_RELAY_TEMPERATURE, MAX_RELAY_TEMPERATURE, 1, "°C"),
+    }
+
+
+def _cooldown_errors(cooldown: dict[str, Any]) -> dict[str, str]:
+    """Switched on without the relay's sensor, or with a gap too small to stop chatter."""
+    if not cooldown.get(CONF_COOLDOWN_ENABLED):
+        return {}
+    if not cooldown.get(CONF_RELAY_TEMPERATURE_SENSOR):
+        return {"base": "cooldown_needs_sensor"}
+    pause = float(cooldown.get(CONF_PAUSE_TEMPERATURE, DEFAULT_PAUSE))
+    resume = float(cooldown.get(CONF_RESUME_TEMPERATURE, DEFAULT_RESUME))
+    if not band_is_valid(pause, resume):
+        return {"base": "cooldown_band"}
+    return {}
+
+
 class HeaterOptionsFlow(OptionsFlow):
     """Settings that rarely change (spec 3.1)."""
 
     async def async_step_init(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
         """The keep-heating-through gap, the solar rule, the rate, who may switch off..."""
+        errors: dict[str, str] = {}
         if user_input is not None:
+            errors = _cooldown_errors(user_input.get(CONF_RELAY_COOLDOWN, {}))
+        if user_input is not None and not errors:
             # A cleared field is left out of user_input; it means nobody listed, or no sensor.
             data = {
                 **self.config_entry.options,
@@ -353,7 +404,8 @@ class HeaterOptionsFlow(OptionsFlow):
                 **user_input,
             }
             return self.async_create_entry(data=data)
-        options = self.config_entry.options
+        # After a refused cool-down, the form comes back with what was typed in it.
+        options = {**self.config_entry.options, **(user_input or {})}
         gap = options.get(CONF_KEEP_HEATING_GAP, Settings().keep_heating_gap_minutes)
         schema = probatio.Schema(
             {
@@ -446,6 +498,10 @@ class HeaterOptionsFlow(OptionsFlow):
                     probatio.Schema(_threshold_fields(options.get(CONF_ADVANCED, {}))),
                     {"collapsed": True},
                 ),
+                probatio.Optional(CONF_RELAY_COOLDOWN): section(
+                    probatio.Schema(_cooldown_fields(options.get(CONF_RELAY_COOLDOWN, {}))),
+                    {"collapsed": not errors},
+                ),
                 probatio.Optional(
                     CONF_SWITCH_OFF_PEOPLE,
                     description={"suggested_value": options.get(CONF_SWITCH_OFF_PEOPLE, [])},
@@ -454,4 +510,4 @@ class HeaterOptionsFlow(OptionsFlow):
                 ),
             }
         )
-        return self.async_show_form(step_id="init", data_schema=schema)
+        return self.async_show_form(step_id="init", data_schema=schema, errors=errors)

@@ -46,6 +46,7 @@ export const cs: Record<TextKey, string> = {
   "fault.probes_disagree": "Upozornění: obě čidla si odporují. Ohřev pokračuje; viz Opravy.",
   "element.on": "Ohřívač zapnutý",
   "element.off": "Ohřívač vypnutý",
+  "element.resting": "Ohřev pozastaven, dokud relé nevychladne",
   "element.drawing": "{state} · odebírá {watts} W",
   "keep_hot.until": "Udržuje teplou do {time}",
   "keep_hot.title": "Udržovat teplou, až bude připravená",

@@ -241,7 +241,8 @@
           "element_height": "Waar het element zit",
           "middle_temperature_sensor": "Tweede voeler, lager (optioneel)",
           "top_probe_height": "Hoogte van de hoofdvoeler (optioneel)",
-          "middle_probe_height": "Hoogte van de tweede voeler (optioneel)"
+          "middle_probe_height": "Hoogte van de tweede voeler (optioneel)",
+          "relay_cooldown": "Een heet relais laten afkoelen"
         },
         "data_description": {
           "keep_heating_gap_minutes": "Klaartijden die zo dicht bij elkaar liggen delen één venster en de boiler blijft doorverwarmen, in plaats van het water ertussen te laten afkoelen.",
@@ -272,9 +273,28 @@
               "power_watts": "Vermogensdrempel",
               "power_minutes": "Onverwacht vermogen gedurende"
             }
+          },
+          "relay_cooldown": {
+            "name": "Een heet relais laten afkoelen",
+            "description": "Voor een relais dat zijn eigen temperatuur meldt. Boven de pauzetemperatuur wordt het element uitgeschakeld, ook midden in het opwarmen, tot het relais weer op de hervattemperatuur is. Opwarmen duurt langer; de start komt eerder zodra de boiler dat geleerd heeft.",
+            "data": {
+              "enabled": "Relais laten afkoelen als het heet wordt",
+              "relay_temperature_sensor": "Eigen temperatuur van het relais",
+              "pause_temperature": "Pauzeren vanaf",
+              "resume_temperature": "Hervatten onder"
+            },
+            "data_description": {
+              "enabled": "Standaard uit. Vereist een temperatuursensor van het relais, die veel relais niet hebben.",
+              "relay_temperature_sensor": "De temperatuur in het relais of de slimme schakelaar, niet die van het water.",
+              "resume_temperature": "Minstens 2 °C onder de pauzetemperatuur, zodat het element niet bij elke meting schakelt."
+            }
           }
         }
       }
+    },
+    "error": {
+      "cooldown_needs_sensor": "Om het relais te laten afkoelen is de temperatuursensor van het relais nodig.",
+      "cooldown_band": "De hervattemperatuur moet minstens 2 °C onder de pauzetemperatuur liggen."
     }
   },
   "exceptions": {

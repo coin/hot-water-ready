@@ -46,6 +46,7 @@ export const pl: Record<TextKey, string> = {
   "fault.probes_disagree": "Ostrzeżenie: obie sondy podają sprzeczne odczyty. Grzanie trwa dalej; zobacz Naprawy.",
   "element.on": "Grzałka włączona",
   "element.off": "Grzałka wyłączona",
+  "element.resting": "Grzałka wstrzymana, aż przekaźnik ostygnie",
   "element.drawing": "{state} · pobiera {watts} W",
   "keep_hot.until": "Utrzymuje ciepłą do {time}",
   "keep_hot.title": "Utrzymuj ciepłą, gdy jest gotowa",

@@ -46,6 +46,7 @@ export const de: Record<TextKey, string> = {
   "fault.probes_disagree": "Warnung: Die beiden Fühler stimmen nicht überein. Das Heizen läuft weiter; siehe Reparaturen.",
   "element.on": "Heizstab an",
   "element.off": "Heizstab aus",
+  "element.resting": "Heizung pausiert, während das Relais abkühlt",
   "element.drawing": "{state} · zieht {watts} W",
   "keep_hot.until": "Wird heiß gehalten bis {time}",
   "keep_hot.title": "Heiß halten, wenn bereit",

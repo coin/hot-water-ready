@@ -46,6 +46,7 @@ export const nb: Record<TextKey, string> = {
   "fault.probes_disagree": "Advarsel: de to følerne viser forskjellig. Oppvarmingen fortsetter; se Reparasjoner.",
   "element.on": "Berederen på",
   "element.off": "Berederen av",
+  "element.resting": "Elementet er satt på pause mens reléet kjøles ned",
   "element.drawing": "{state} · trekker {watts} W",
   "keep_hot.until": "Holdes varmt til kl. {time}",
   "keep_hot.title": "Hold varmt når det er klart",

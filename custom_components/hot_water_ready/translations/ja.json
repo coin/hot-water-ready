@@ -241,7 +241,8 @@
           "element_height": "ヒーターの位置",
           "middle_temperature_sensor": "下側の2つ目のプローブ（任意）",
           "top_probe_height": "メインプローブの高さ（任意）",
-          "middle_probe_height": "2つ目のプローブの高さ（任意）"
+          "middle_probe_height": "2つ目のプローブの高さ（任意）",
+          "relay_cooldown": "熱くなったリレーを冷ます"
         },
         "data_description": {
           "keep_heating_gap_minutes": "この間隔より近い準備時刻は1つの時間帯にまとめられ、間でお湯を冷まさずにヒーターが加熱を続けます。",
@@ -272,9 +273,28 @@
               "power_watts": "電力のしきい値",
               "power_minutes": "電力が想定外の状態の時間"
             }
+          },
+          "relay_cooldown": {
+            "name": "熱くなったリレーを冷ます",
+            "description": "自身の温度を報告するリレー向けです。一時停止温度を超えると、加熱の途中でもヒーターを切り、リレーが再開温度まで下がると再び入れます。加熱に時間がかかりますが、学習が進むと開始が早まります。",
+            "data": {
+              "enabled": "熱くなったらリレーを冷ます",
+              "relay_temperature_sensor": "リレー自体の温度",
+              "pause_temperature": "一時停止する温度",
+              "resume_temperature": "再開する温度"
+            },
+            "data_description": {
+              "enabled": "既定ではオフです。リレーの温度センサーが必要で、多くのリレーにはありません。",
+              "relay_temperature_sensor": "水温ではなく、リレーやスマートスイッチ内部の温度です。",
+              "resume_temperature": "読み取りのたびにオン・オフしないよう、一時停止温度より 2 °C 以上低くしてください。"
+            }
           }
         }
       }
+    },
+    "error": {
+      "cooldown_needs_sensor": "リレーを冷ますには、リレー自体の温度センサーが必要です。",
+      "cooldown_band": "再開温度は一時停止温度より 2 °C 以上低くしてください。"
     }
   },
   "exceptions": {

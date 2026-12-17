@@ -46,6 +46,7 @@ export const da: Record<TextKey, string> = {
   "fault.probes_disagree": "Advarsel: de to følere er uenige. Opvarmningen fortsætter; se Reparationer.",
   "element.on": "Varmelegeme tændt",
   "element.off": "Varmelegeme slukket",
+  "element.resting": "Element sat på pause, mens relæet køler af",
   "element.drawing": "{state} · bruger {watts} W",
   "keep_hot.until": "Holdes varmt til {time}",
   "keep_hot.title": "Hold varmt, når det er klar",

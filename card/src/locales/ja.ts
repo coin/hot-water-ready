@@ -46,6 +46,7 @@ export const ja: Record<TextKey, string> = {
   "fault.probes_disagree": "警告: 2つのプローブの値が一致しません。加熱は続きます。修復を確認してください。",
   "element.on": "ヒーター オン",
   "element.off": "ヒーター オフ",
+  "element.resting": "リレーを冷ますためヒーターを一時停止中",
   "element.drawing": "{state} · {watts} W 使用中",
   "keep_hot.until": "{time} まで保温中",
   "keep_hot.title": "準備完了後の保温",

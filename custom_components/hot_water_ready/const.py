@@ -42,6 +42,12 @@ CONF_ELEMENT_WATTS: Final = "element_watts"
 CONF_TANK_ORIENTATION: Final = "tank_orientation"  # vertical or horizontal
 CONF_ELEMENT_HEIGHT: Final = "element_height"  # bottom, lower_third or middle
 CONF_MAX_TEMPERATURE: Final = "max_temperature"
+# Resting a hot relay (decision 18): a collapsed section, off unless chosen
+CONF_RELAY_COOLDOWN: Final = "relay_cooldown"
+CONF_COOLDOWN_ENABLED: Final = "enabled"
+CONF_RELAY_TEMPERATURE_SENSOR: Final = "relay_temperature_sensor"  # the relay's own temperature
+CONF_PAUSE_TEMPERATURE: Final = "pause_temperature"
+CONF_RESUME_TEMPERATURE: Final = "resume_temperature"
 DEFAULT_MAX_TEMPERATURE: Final = MAX_TEMPERATURE
 
 # Temperature band (number entities, kept in storage)

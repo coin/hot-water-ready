@@ -241,7 +241,8 @@
           "element_height": "Where the element sits",
           "middle_temperature_sensor": "Second probe, lower down (optional)",
           "top_probe_height": "Height of the main probe (optional)",
-          "middle_probe_height": "Height of the second probe (optional)"
+          "middle_probe_height": "Height of the second probe (optional)",
+          "relay_cooldown": "Rest a hot relay"
         },
         "data_description": {
           "keep_heating_gap_minutes": "Ready times this close share one window and the heater keeps heating through, instead of letting the water cool in between.",
@@ -272,9 +273,28 @@
               "power_watts": "Power threshold",
               "power_minutes": "Power out of place for"
             }
+          },
+          "relay_cooldown": {
+            "name": "Rest a hot relay",
+            "description": "For a relay that reports its own temperature. Past the pause temperature the heater is switched off, even in the middle of heating, until the relay is back down to the resume temperature. Heating takes longer; the start comes earlier as the heater learns it.",
+            "data": {
+              "enabled": "Rest the relay when it gets hot",
+              "relay_temperature_sensor": "The relay's own temperature",
+              "pause_temperature": "Pause at",
+              "resume_temperature": "Resume at"
+            },
+            "data_description": {
+              "enabled": "Off by default. Needs a sensor for the relay's temperature, which many relays do not have.",
+              "relay_temperature_sensor": "The temperature inside the relay or smart switch, not the water's.",
+              "resume_temperature": "At least 2 °C below the pause temperature, so the heater does not switch on and off on every reading."
+            }
           }
         }
       }
+    },
+    "error": {
+      "cooldown_needs_sensor": "Resting the relay needs the relay's own temperature sensor.",
+      "cooldown_band": "The resume temperature must be at least 2 °C below the pause temperature."
     }
   },
   "exceptions": {

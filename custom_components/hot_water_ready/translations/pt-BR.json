@@ -241,7 +241,8 @@
           "element_height": "Onde fica a resistência",
           "middle_temperature_sensor": "Segunda sonda, mais abaixo (opcional)",
           "top_probe_height": "Altura da sonda principal (opcional)",
-          "middle_probe_height": "Altura da segunda sonda (opcional)"
+          "middle_probe_height": "Altura da segunda sonda (opcional)",
+          "relay_cooldown": "Deixar o relé esfriar"
         },
         "data_description": {
           "keep_heating_gap_minutes": "Horários assim tão próximos compartilham uma janela e o aquecedor continua aquecendo, em vez de deixar a água esfriar no meio.",
@@ -272,9 +273,28 @@
               "power_watts": "Limite de potência",
               "power_minutes": "Potência fora do esperado por"
             }
+          },
+          "relay_cooldown": {
+            "name": "Deixar o relé esfriar",
+            "description": "Para um relé que informa a própria temperatura. Acima da temperatura de pausa a resistência é desligada, mesmo no meio do aquecimento, até o relé voltar à temperatura de retomada. O aquecimento demora mais; o início fica mais cedo à medida que o aquecedor aprende.",
+            "data": {
+              "enabled": "Deixar o relé esfriar quando esquentar",
+              "relay_temperature_sensor": "Temperatura do próprio relé",
+              "pause_temperature": "Pausar a partir de",
+              "resume_temperature": "Retomar abaixo de"
+            },
+            "data_description": {
+              "enabled": "Desligado por padrão. Precisa de um sensor da temperatura do relé, que muitos relés não têm.",
+              "relay_temperature_sensor": "A temperatura dentro do relé ou do interruptor inteligente, não a da água.",
+              "resume_temperature": "Pelo menos 2 °C abaixo da temperatura de pausa, para a resistência não ligar e desligar a cada leitura."
+            }
           }
         }
       }
+    },
+    "error": {
+      "cooldown_needs_sensor": "Para deixar o relé esfriar é preciso o sensor de temperatura do próprio relé.",
+      "cooldown_band": "A temperatura de retomada precisa ficar pelo menos 2 °C abaixo da de pausa."
     }
   },
   "exceptions": {

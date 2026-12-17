@@ -29,6 +29,7 @@ from .const import (
     CONF_ADVANCED,
     CONF_CLIMATE,
     CONF_COLOUR,
+    CONF_COOLDOWN_ENABLED,
     CONF_ELEMENT_HEIGHT,
     CONF_ELEMENT_WATTS,
     CONF_FAULT_RECIPIENTS,
@@ -40,9 +41,13 @@ from .const import (
     CONF_MIDDLE_PROBE_HEIGHT,
     CONF_MIDDLE_SENSOR,
     CONF_NOTIFY_TARGETS,
+    CONF_PAUSE_TEMPERATURE,
     CONF_PERSON,
     CONF_POWER_SENSOR,
     CONF_RECIPIENTS,
+    CONF_RELAY_COOLDOWN,
+    CONF_RELAY_TEMPERATURE_SENSOR,
+    CONF_RESUME_TEMPERATURE,
     CONF_RICH_NOTIFICATIONS,
     CONF_SOLAR_AWARE,
     CONF_SWITCH,
@@ -73,6 +78,7 @@ from .core.controller import (
     planned_windows,
     solar_lead_minutes,
 )
+from .core.cooldown import CooldownSettings, RelayCooldown, band_is_valid
 from .core.faults import BLOCKING, RESOLVABLE, Fault, FaultGuard, FaultSettings
 from .core.household import Away, MemberPlan, household_occurrences
 from .core.probes import Probe, ProbeWatch
@@ -210,6 +216,8 @@ class Heater:
         self._controller = Controller(self._settings(), data.controller)
         self._guard = FaultGuard(self._fault_settings(), data.faults)
         self._probes = ProbeWatch(data.probes)
+        self._cooldown = RelayCooldown(self._cooldown_settings())
+        self._resting = False  # the element held off this step only to rest the relay
 
     # ------------------------------------------------------------------ what it is
 
@@ -366,6 +374,35 @@ class Heater:
                 for name in FaultSettings.__dataclass_fields__
             }
         )
+
+    def _cooldown_settings(self) -> CooldownSettings | None:
+        """Resting the relay (decision 18): None unless switched on, with its sensor, and sane."""
+        cooldown = self.entry.options.get(CONF_RELAY_COOLDOWN) or {}
+        if not cooldown.get(CONF_COOLDOWN_ENABLED) or not self._relay_sensor:
+            return None
+        try:
+            pause = float(cooldown[CONF_PAUSE_TEMPERATURE])
+            resume = float(cooldown[CONF_RESUME_TEMPERATURE])
+        except KeyError, TypeError, ValueError:
+            _LOGGER.warning("Relay cool-down left off: its temperatures are missing")
+            return None
+        if not band_is_valid(pause, resume):
+            _LOGGER.warning(
+                "Relay cool-down left off: resume %s is too close to pause %s", resume, pause
+            )
+            return None
+        return CooldownSettings(pause_at=pause, resume_at=resume)
+
+    @property
+    def _relay_sensor(self) -> str | None:
+        """The relay's own temperature, when cool-down is configured with one."""
+        cooldown = self.entry.options.get(CONF_RELAY_COOLDOWN) or {}
+        return cooldown.get(CONF_RELAY_TEMPERATURE_SENSOR) or None
+
+    @property
+    def relay_resting(self) -> bool:
+        """Whether the element is off right now only so the relay can cool (decision 18)."""
+        return self._resting
 
     @property
     def _power_sensor(self) -> str | None:
@@ -1005,6 +1042,8 @@ class Heater:
             watched.append(self._middle_sensor)
         if self._power_sensor:
             watched.append(self._power_sensor)
+        if self._cooldown.settings is not None and self._relay_sensor:
+            watched.append(self._relay_sensor)
         self.entry.async_on_unload(
             async_track_state_change_event(self.hass, watched, self._on_state_change)
         )
@@ -1060,8 +1099,11 @@ class Heater:
             power=self._number(self._power_sensor),
             target=self._controller.target_now(),
         )
+        wanted = decision.relay_on and not self._guard.blocks_heating
+        cooling = self._cooldown.step(self._number(self._relay_sensor))
+        self._resting = self.automatic and wanted and cooling
         if self.automatic:
-            self._apply(decision.relay_on and not self._guard.blocks_heating)
+            self._apply(wanted and not cooling)
         for fault in report.raised:
             self._raise_issue(fault)
         for fault in report.cleared:
@@ -1094,7 +1136,9 @@ class Heater:
         kept = self._learner.step(
             now=now,
             temperature=self.lead_temperature,
-            heating=heating,
+            # A rest is part of the run (decision 18): the rate learned is the one the lead
+            # gets in practice, rests included, so the water is still ready on time.
+            heating=heating or self._resting,
             sun_up=is_up(self.hass, dt_util.as_utc(now)),
             fault=fault,
         )
@@ -1389,6 +1433,7 @@ class Heater:
             "faults": sorted(self.faults),
             "not_rising_checked": self.not_rising_checked,
             "element_on": None if hidden else self.element_heating,
+            "relay_resting": None if hidden else self.relay_resting,
             "power_w": None if hidden else self._number(self._power_sensor),
             "heat_now_blocked": bool(self.faults & BLOCKING),
             "automatic": self.automatic,
