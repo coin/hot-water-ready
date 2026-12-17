@@ -780,6 +780,55 @@ export function settingsView(heater: HeaterSnapshot, context: ViewContext): Sett
   };
 }
 
+/** Resting a hot relay (decision 18): the limits of the integration's settings page. */
+export const COOLDOWN_LIMITS = { min: 30, max: 120, step: 1, gap: 2 };
+/** How long after the last tap a cool-down temperature is sent: each change reloads the heater. */
+export const COOLDOWN_SEND_DELAY_MS = 1000;
+
+export interface CooldownView {
+  /** Whether the relay's sensor is set; without it the card can only say where to set it. */
+  available: boolean;
+  enabled: boolean;
+  pause: Stepper;
+  resume: Stepper;
+  /** The two temperatures shown, as numbers: what the next tap starts from. */
+  values: { pause: number; resume: number };
+  /** "Relay now: 63 °C", and whether it is resting; null when unknown. */
+  now: string | null;
+}
+
+/**
+ * Resting a hot relay, for the settings sheet. `draft` is what the steppers show while taps are
+ * still to be sent; the gap between the two temperatures is kept by limiting each stepper.
+ */
+export function cooldownView(
+  heater: HeaterSnapshot,
+  context: ViewContext,
+  draft?: { pause: number; resume: number },
+): CooldownView | undefined {
+  const { language } = context;
+  const cooldown = heater.settings?.relay_cooldown;
+  if (!heater.is_admin || !cooldown) return undefined;
+  const pause = draft?.pause ?? cooldown.pause;
+  const resume = draft?.resume ?? cooldown.resume;
+  const { min, max, step, gap } = COOLDOWN_LIMITS;
+  const whole = (value: number) => formatNumber(value, language, 0);
+  const now =
+    cooldown.relay_temperature === null
+      ? null
+      : localize(language, cooldown.resting ? "cooldown.now_resting" : "cooldown.now", {
+          temperature: whole(cooldown.relay_temperature),
+        });
+  return {
+    available: cooldown.sensor !== null,
+    enabled: cooldown.enabled,
+    pause: { ...stepper(pause, { min: resume + gap, max, step }, language), shown: whole(pause) },
+    resume: { ...stepper(resume, { min, max: pause - gap, step }, language), shown: whole(resume) },
+    values: { pause, resume },
+    now,
+  };
+}
+
 export const RATE_LIMITS = { min: 0.5, max: 60, step: 0.1 };
 export const RECALCULATE_COMMAND = "hot_water_ready/rate/recalculate";
 /** How long after the last tap a fixed rate is sent: each change reloads the heater. */

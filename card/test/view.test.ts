@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { localeOf, pickLanguage, translations } from "../src/i18n";
-import type { AdminSettings, HeaterSnapshot, MemberSnapshot, RateInfo } from "../src/types";
+import type { AdminSettings, HeaterSnapshot, MemberSnapshot, RateInfo, RelayCooldownInfo } from "../src/types";
 import {
   avatarViews,
   faultBanner,
@@ -29,6 +29,7 @@ import {
   sheetIsComplete,
   showsAvatarRow,
   rateView,
+  cooldownView,
   settingsView,
   shownMember,
   solarLine,
@@ -1173,5 +1174,51 @@ describe("rateView", () => {
   it("shows the physics rate as a check", () => {
     expect(at({})?.physics).toBe("Pela física, o tanque inteiro aquecido pela resistência: 7,6 min/°C");
     expect(at({ physics: null })?.physics).toBeNull();
+  });
+});
+
+describe("cooldownView (decision 18)", () => {
+  const cooldown: RelayCooldownInfo = {
+    sensor: "sensor.relay_temperature",
+    enabled: true,
+    pause: 65,
+    resume: 55,
+    relay_temperature: 63.4,
+    resting: false,
+  };
+  const withCooldown = (changes: Partial<RelayCooldownInfo> = {}) => ({
+    ...cold,
+    settings: { ...settingsOff, relay_cooldown: { ...cooldown, ...changes } },
+  });
+
+  it("is for administrators, and only with a server that sends it", () => {
+    expect(cooldownView({ ...withCooldown(), is_admin: false }, pt)).toBeUndefined();
+    expect(cooldownView({ ...cold, settings: settingsOff }, pt)).toBeUndefined();
+  });
+
+  it("shows both temperatures and the relay now", () => {
+    const view = cooldownView(withCooldown(), pt);
+    expect(view?.pause).toEqual({ shown: "65", down: 64, up: 66 });
+    expect(view?.resume).toEqual({ shown: "55", down: 54, up: 56 });
+    expect(view?.now).toBe("Relé agora: 63 °C");
+    expect(cooldownView(withCooldown({ resting: true }), en)?.now).toBe("Relay now: 63 °C, resting");
+  });
+
+  it("keeps the two temperatures at least 2 °C apart", () => {
+    const view = cooldownView(withCooldown({ pause: 60, resume: 58 }), pt);
+    expect(view?.pause.down).toBeNull();
+    expect(view?.resume.up).toBeNull();
+  });
+
+  it("shows the taps not sent yet", () => {
+    const view = cooldownView(withCooldown(), pt, { pause: 68, resume: 55 });
+    expect(view?.values).toEqual({ pause: 68, resume: 55 });
+    expect(view?.pause.shown).toBe("68");
+  });
+
+  it("without the relay's sensor it can only say where to pick one", () => {
+    const view = cooldownView(withCooldown({ sensor: null, relay_temperature: null, enabled: false }), pt);
+    expect(view?.available).toBe(false);
+    expect(view?.now).toBeNull();
   });
 });

@@ -411,6 +411,12 @@
     },
     "fault_label_probes_disagree": {
       "message": "两个探头读数不一致"
+    },
+    "relay_cooldown_needs_sensor": {
+      "message": "让继电器降温需要继电器自身的温度传感器。"
+    },
+    "relay_cooldown_band": {
+      "message": "恢复温度必须比暂停温度至少低 2 °C。"
     }
   },
   "issues": {

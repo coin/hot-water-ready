@@ -411,6 +411,12 @@
     },
     "fault_label_probes_disagree": {
       "message": "as duas sondas não batem certo"
+    },
+    "relay_cooldown_needs_sensor": {
+      "message": "Para deixar o relé arrefecer é preciso o sensor de temperatura do próprio relé; escolha-o nas definições da integração."
+    },
+    "relay_cooldown_band": {
+      "message": "A temperatura de retoma tem de ficar pelo menos 2 °C abaixo da de pausa."
     }
   },
   "issues": {

@@ -6,6 +6,7 @@ import { localeOf, localize, weekdayLetters, type TextKey } from "./i18n";
 import { HeaterSubscription, fetchHeaters } from "./subscription";
 import type { CardConfig, Hass, HeaterSnapshot, HeaterSummary, MemberSnapshot } from "./types";
 import {
+  COOLDOWN_SEND_DELAY_MS,
   RATE_SEND_DELAY_MS,
   RECALCULATE_COMMAND,
   SETTINGS_COMMAND,
@@ -53,6 +54,7 @@ import {
   weekHint,
   rateStepper,
   rateView,
+  cooldownView,
   settingsView,
   type RateView,
   sheetIsComplete,
@@ -102,6 +104,7 @@ export class HotWaterReadyCard extends LitElement {
     _focus: { state: true },
     _error: { state: true },
     _rateDraft: { state: true },
+    _cooldownDraft: { state: true },
     _recalc: { state: true },
   };
 
@@ -133,6 +136,9 @@ export class HotWaterReadyCard extends LitElement {
   /** The fixed rate being stepped, sent once the taps stop (each change reloads the entry). */
   private _rateDraft: number | undefined;
   private _rateTimer: number | undefined;
+  /** The cool-down temperatures being stepped, sent once the taps stop (each reloads too). */
+  private _cooldownDraft: { pause: number; resume: number } | undefined;
+  private _cooldownTimer: number | undefined;
   /** The recalculation from history: running, or what it found. */
   private _recalc: { busy: boolean; line: string } = { busy: false, line: "" };
   private readonly _subscription = new HeaterSubscription(
@@ -141,6 +147,11 @@ export class HotWaterReadyCard extends LitElement {
       this._missing = false;
       // The fixed rate stepped to has arrived: show the heater's value again.
       if (snapshot.settings?.rate.manual === this._rateDraft) this._rateDraft = undefined;
+      const cooldown = snapshot.settings?.relay_cooldown;
+      const draft = this._cooldownDraft;
+      if (cooldown && draft && cooldown.pause === draft.pause && cooldown.resume === draft.resume) {
+        this._cooldownDraft = undefined;
+      }
     },
     () => {
       this._missing = true;
@@ -836,6 +847,7 @@ export class HotWaterReadyCard extends LitElement {
           </div>
         </div>
         ${this._renderRate(heater)}
+        ${this._renderCooldown(heater)}
         ${this._renderSolar(view)}
         <button
           class="link"
@@ -853,7 +865,7 @@ export class HotWaterReadyCard extends LitElement {
     shown: string,
     label: string,
     hint: string,
-    names: ["settings.target_down" | "settings.margin_down", "settings.target_up" | "settings.margin_up"],
+    names: [TextKey, TextKey],
     change: (value: number) => Promise<boolean>,
   ): unknown {
     const button = (value: number | null, name: (typeof names)[number], sign: string) => html`<button
@@ -870,6 +882,62 @@ export class HotWaterReadyCard extends LitElement {
       <span class="value">${shown}</span>
       ${button(stepper.up, names[1], "+")}
     </div>`;
+  }
+
+  /** Resting a hot relay (decision 18): the switch, the two temperatures, the relay now. */
+  private _renderCooldown(heater: HeaterSnapshot): unknown {
+    const language = this._language;
+    const view = cooldownView(heater, this._context, this._cooldownDraft);
+    if (!view) return nothing;
+    const title = html`<span class="setting-text">
+      <span>${localize(language, "cooldown.title")}</span>
+      <span class="hint">${localize(language, view.available ? "cooldown.hint" : "cooldown.no_sensor")}</span>
+      ${view.now ? html`<span class="hint">${view.now}</span>` : nothing}
+    </span>`;
+    if (!view.available) return html`<div class="setting cooldown">${title}</div>`;
+    const step = (changes: Partial<{ pause: number; resume: number }>) => {
+      const draft = { ...view.values, ...changes };
+      this._cooldownDraft = draft;
+      window.clearTimeout(this._cooldownTimer);
+      this._cooldownTimer = window.setTimeout(() => {
+        void this._call({ type: SETTINGS_COMMAND, relay_cooldown: draft }).then((sent) => {
+          if (!sent) this._cooldownDraft = undefined;
+        });
+      }, COOLDOWN_SEND_DELAY_MS);
+      return Promise.resolve(true);
+    };
+    return html`<label class="setting cooldown">
+        ${title}
+        <input
+          type="checkbox"
+          class="switch"
+          aria-label=${localize(language, "cooldown.enable")}
+          .checked=${live(view.enabled)}
+          @change=${(event: Event) =>
+            this._call({
+              type: SETTINGS_COMMAND,
+              relay_cooldown: { enabled: (event.target as HTMLInputElement).checked },
+            })}
+        />
+      </label>
+      ${view.enabled
+        ? html`${this._renderStepper(
+            view.pause,
+            `${view.pause.shown} °C`,
+            localize(language, "cooldown.pause"),
+            "",
+            ["cooldown.pause_down", "cooldown.pause_up"],
+            (pause) => step({ pause }),
+          )}
+          ${this._renderStepper(
+            view.resume,
+            `${view.resume.shown} °C`,
+            localize(language, "cooldown.resume"),
+            "",
+            ["cooldown.resume_down", "cooldown.resume_up"],
+            (resume) => step({ resume }),
+          )}`
+        : nothing}`;
   }
 
   /** Fix the rate, or null for the learned one. A stepped value stays shown until it arrives. */

@@ -78,7 +78,13 @@ from .core.controller import (
     planned_windows,
     solar_lead_minutes,
 )
-from .core.cooldown import CooldownSettings, RelayCooldown, band_is_valid
+from .core.cooldown import (
+    DEFAULT_PAUSE,
+    DEFAULT_RESUME,
+    CooldownSettings,
+    RelayCooldown,
+    band_is_valid,
+)
 from .core.faults import BLOCKING, RESOLVABLE, Fault, FaultGuard, FaultSettings
 from .core.household import Away, MemberPlan, household_occurrences
 from .core.probes import Probe, ProbeWatch
@@ -1254,6 +1260,7 @@ class Heater:
             "switch_off_people": list(self.entry.options.get(CONF_SWITCH_OFF_PEOPLE, [])),
             "solar_aware": self.solar_aware,
             "rate": self._rate_snapshot(),
+            "relay_cooldown": self._cooldown_snapshot(),
             "solar": {
                 "windows": solar.windows,
                 "on_time": solar.on_time,
@@ -1263,6 +1270,46 @@ class Heater:
                 "solar_on_time": solar.solar_on_time,
             },
         }
+
+    def _cooldown_snapshot(self) -> dict[str, Any]:
+        """Resting a hot relay, for the settings sheet (decision 18)."""
+        cooldown = self.entry.options.get(CONF_RELAY_COOLDOWN) or {}
+        return {
+            "sensor": self._relay_sensor,
+            "enabled": bool(cooldown.get(CONF_COOLDOWN_ENABLED)) and self._relay_sensor is not None,
+            "pause": float(cooldown.get(CONF_PAUSE_TEMPERATURE, DEFAULT_PAUSE)),
+            "resume": float(cooldown.get(CONF_RESUME_TEMPERATURE, DEFAULT_RESUME)),
+            "relay_temperature": self._number(self._relay_sensor),
+            "resting": self._resting,
+        }
+
+    def async_set_relay_cooldown(
+        self, *, enabled: bool | None, pause: float | None, resume: float | None
+    ) -> str | None:
+        """Change resting from the card; the key of a refusal, or None when done.
+
+        An option, as in the integration's settings page, so the entry reloads (spec 3.1). The
+        relay's sensor is picked there only: the card cannot choose an entity.
+        """
+        cooldown = dict(self.entry.options.get(CONF_RELAY_COOLDOWN) or {})
+        changed = {
+            CONF_COOLDOWN_ENABLED: bool(cooldown.get(CONF_COOLDOWN_ENABLED))
+            if enabled is None
+            else enabled,
+            CONF_PAUSE_TEMPERATURE: float(cooldown.get(CONF_PAUSE_TEMPERATURE, DEFAULT_PAUSE))
+            if pause is None
+            else pause,
+            CONF_RESUME_TEMPERATURE: float(cooldown.get(CONF_RESUME_TEMPERATURE, DEFAULT_RESUME))
+            if resume is None
+            else resume,
+        }
+        if changed[CONF_COOLDOWN_ENABLED] and not self._relay_sensor:
+            return "relay_cooldown_needs_sensor"
+        if not band_is_valid(changed[CONF_PAUSE_TEMPERATURE], changed[CONF_RESUME_TEMPERATURE]):
+            return "relay_cooldown_band"
+        options = {**self.entry.options, CONF_RELAY_COOLDOWN: {**cooldown, **changed}}
+        self.hass.config_entries.async_update_entry(self.entry, options=options)
+        return None
 
     def _rate_snapshot(self) -> dict[str, Any]:
         """The rate in use and how it was found, for the settings sheet (spec 4.2)."""

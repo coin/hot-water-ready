@@ -411,6 +411,12 @@
     },
     "fault_label_probes_disagree": {
       "message": "le due sonde non concordano"
+    },
+    "relay_cooldown_needs_sensor": {
+      "message": "Per far raffreddare il relè serve il sensore di temperatura del relè."
+    },
+    "relay_cooldown_band": {
+      "message": "La temperatura di ripresa deve essere almeno 2 °C sotto quella di pausa."
     }
   },
   "issues": {

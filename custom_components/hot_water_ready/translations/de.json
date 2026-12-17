@@ -411,6 +411,12 @@
     },
     "fault_label_probes_disagree": {
       "message": "die beiden Fühler stimmen nicht überein"
+    },
+    "relay_cooldown_needs_sensor": {
+      "message": "Zum Abkühlen des Relais wird der Temperatursensor des Relais benötigt."
+    },
+    "relay_cooldown_band": {
+      "message": "Die Fortsetzungstemperatur muss mindestens 2 °C unter der Pausentemperatur liegen."
     }
   },
   "issues": {

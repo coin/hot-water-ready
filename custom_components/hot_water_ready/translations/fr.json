@@ -411,6 +411,12 @@
     },
     "fault_label_probes_disagree": {
       "message": "les deux sondes ne concordent pas"
+    },
+    "relay_cooldown_needs_sensor": {
+      "message": "Pour laisser refroidir le relais, il faut le capteur de température du relais."
+    },
+    "relay_cooldown_band": {
+      "message": "La température de reprise doit être au moins 2 °C sous la température de pause."
     }
   },
   "issues": {

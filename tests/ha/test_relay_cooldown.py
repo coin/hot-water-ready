@@ -5,9 +5,14 @@ from typing import Any
 
 from freezegun.api import FrozenDateTimeFactory
 from homeassistant.core import HomeAssistant
-from pytest_homeassistant_custom_component.common import MockConfigEntry, async_fire_time_changed
+from pytest_homeassistant_custom_component.common import (
+    MockConfigEntry,
+    MockUser,
+    async_fire_time_changed,
+)
+from pytest_homeassistant_custom_component.typing import WebSocketGenerator
 
-from .conftest import SENSOR, SWITCH, TIAGO
+from .conftest import SENSOR, SWITCH, TIAGO, access_token
 from .fakes import FakeRelay
 
 RELAY_TEMPERATURE = "sensor.cylinder_relay_temperature"
@@ -147,3 +152,90 @@ async def test_the_options_leave_it_off_by_default(
     assert result["type"] == "create_entry"
     assert not heater.options.get("relay_cooldown", {}).get("enabled", False)
     assert heater.runtime_data.relay_resting is False
+
+
+async def _from_the_card(
+    hass: HomeAssistant,
+    ws: WebSocketGenerator,
+    heater: MockConfigEntry,
+    cooldown: dict[str, Any],
+    user: MockUser | None = None,
+) -> dict[str, Any]:
+    token = None if user is None else await access_token(hass, user)
+    client = await (ws(hass) if token is None else ws(hass, access_token=token))
+    await client.send_json_auto_id(
+        {
+            "type": "hot_water_ready/settings/set",
+            "entry_id": heater.entry_id,
+            "relay_cooldown": cooldown,
+        }
+    )
+    reply: dict[str, Any] = await client.receive_json()
+    await hass.async_block_till_done()
+    return reply
+
+
+async def test_the_card_switches_it_on_and_sets_the_temperatures(
+    hass: HomeAssistant,
+    heater: MockConfigEntry,
+    hass_ws_client: WebSocketGenerator,
+    hass_admin_user: MockUser,
+) -> None:
+    await _with_cooldown(hass, heater, enabled=False)
+    _relay_at(hass, 48.0)
+
+    switched = await _from_the_card(hass, hass_ws_client, heater, {"enabled": True})
+    assert switched["success"]
+    moved = await _from_the_card(hass, hass_ws_client, heater, {"pause": 68, "resume": 58})
+    assert moved["success"]
+
+    assert heater.options["relay_cooldown"] == {
+        **COOLDOWN,
+        "pause_temperature": 68.0,
+        "resume_temperature": 58.0,
+    }
+    sheet = heater.runtime_data.snapshot(hass_admin_user)["settings"]
+    assert sheet["relay_cooldown"] == {
+        "sensor": RELAY_TEMPERATURE,
+        "enabled": True,
+        "pause": 68.0,
+        "resume": 58.0,
+        "relay_temperature": 48.0,
+        "resting": False,
+    }
+
+
+async def test_the_card_cannot_switch_it_on_without_the_relays_sensor(
+    hass: HomeAssistant, heater: MockConfigEntry, hass_ws_client: WebSocketGenerator
+) -> None:
+    reply = await _from_the_card(hass, hass_ws_client, heater, {"enabled": True})
+
+    assert not reply["success"]
+    assert "sensor" in reply["error"]["message"]
+    assert not heater.options.get("relay_cooldown")
+
+
+async def test_the_card_keeps_the_gap_between_the_two_temperatures(
+    hass: HomeAssistant, heater: MockConfigEntry, hass_ws_client: WebSocketGenerator
+) -> None:
+    await _with_cooldown(hass, heater)
+
+    reply = await _from_the_card(hass, hass_ws_client, heater, {"resume": 64})
+
+    assert not reply["success"]
+    assert "2 °C" in reply["error"]["message"]
+    assert heater.options["relay_cooldown"] == COOLDOWN
+
+
+async def test_a_member_cannot_change_it_from_the_card(
+    hass: HomeAssistant,
+    heater: MockConfigEntry,
+    hass_ws_client: WebSocketGenerator,
+    maria_user: MockUser,
+) -> None:
+    await _with_cooldown(hass, heater, enabled=False)
+
+    reply = await _from_the_card(hass, hass_ws_client, heater, {"enabled": True}, maria_user)
+
+    assert reply["error"]["code"] == "unauthorized"
+    assert heater.options["relay_cooldown"]["enabled"] is False

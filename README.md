@@ -246,6 +246,9 @@ temperature (default 70 °C) the heater switches the element off, even in the mi
 and switches it on again once the relay is down to the resume temperature (default 60 °C). The
 two must be at least 2 °C apart.
 
+Once the sensor is picked, an administrator can switch it on or off and change the two
+temperatures on the card's settings sheet too, which also shows the relay's temperature now.
+
 It is off by default and needs that sensor. Heating takes longer while the relay rests; the time
 it learns to start includes the rests, so after a few heatings the water is ready on time again.
 The status stays *heating* and the card says the heater is paused while the relay cools. A relay

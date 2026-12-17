@@ -411,6 +411,12 @@
     },
     "fault_label_probes_disagree": {
       "message": "obie sondy podają sprzeczne odczyty"
+    },
+    "relay_cooldown_needs_sensor": {
+      "message": "Do chłodzenia przekaźnika potrzebny jest czujnik temperatury przekaźnika."
+    },
+    "relay_cooldown_band": {
+      "message": "Temperatura wznowienia musi być co najmniej 2 °C niższa od temperatury pauzy."
     }
   },
   "issues": {

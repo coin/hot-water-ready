@@ -411,6 +411,12 @@
     },
     "fault_label_probes_disagree": {
       "message": "the two probes disagree"
+    },
+    "relay_cooldown_needs_sensor": {
+      "message": "Resting the relay needs the relay's own temperature sensor; pick it in the integration's settings."
+    },
+    "relay_cooldown_band": {
+      "message": "The resume temperature must be at least 2 °C below the pause temperature."
     }
   },
   "issues": {

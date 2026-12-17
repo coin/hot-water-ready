@@ -411,6 +411,12 @@
     },
     "fault_label_probes_disagree": {
       "message": "de to følerne viser forskjellig"
+    },
+    "relay_cooldown_needs_sensor": {
+      "message": "For å la reléet kjøle seg ned trengs reléets temperatursensor."
+    },
+    "relay_cooldown_band": {
+      "message": "Gjenopptakstemperaturen må være minst 2 °C under pausetemperaturen."
     }
   },
   "issues": {

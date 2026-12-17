@@ -24,6 +24,10 @@ from .const import (
     signal_heater_updated,
 )
 from .core.controller import HEAT_NOW_MAX_TARGET, HEAT_NOW_MIN_TARGET, MAX_KEEP_HOT_MINUTES
+from .core.cooldown import (
+    MAX_TEMPERATURE as MAX_RELAY_TEMPERATURE,
+    MIN_TEMPERATURE as MIN_RELAY_TEMPERATURE,
+)
 from .core.rate import MAX_MANUAL_RATE, MIN_MANUAL_RATE
 from .core.visibility import Visibility
 from .heater import (
@@ -409,6 +413,12 @@ async def ws_switch_off(
     connection.send_result(msg["id"])
 
 
+_relay_temperature = probatio.All(
+    probatio.Coerce(float),
+    probatio.Range(min=MIN_RELAY_TEMPERATURE, max=MAX_RELAY_TEMPERATURE),
+)
+
+
 @websocket_api.websocket_command(
     {
         probatio.Required("type"): f"{DOMAIN}/settings/set",
@@ -428,6 +438,12 @@ async def ws_switch_off(
                 probatio.Coerce(float), probatio.Range(min=MIN_MANUAL_RATE, max=MAX_MANUAL_RATE)
             ),
         ),
+        # Resting a hot relay (decision 18): any of the three; the sensor is an option only.
+        probatio.Optional("relay_cooldown"): {
+            probatio.Optional("enabled"): bool,
+            probatio.Optional("pause"): _relay_temperature,
+            probatio.Optional("resume"): _relay_temperature,
+        },
     }
 )
 @websocket_api.async_response
@@ -450,6 +466,19 @@ async def ws_set_settings(
     ):
         await _async_error(hass, connection, msg, websocket_api.ERR_NOT_FOUND, "person_not_found")
         return
+    if (cooldown := msg.get("relay_cooldown")) is not None:
+        refused = heater.async_set_relay_cooldown(
+            enabled=cooldown.get("enabled"),
+            pause=cooldown.get("pause"),
+            resume=cooldown.get("resume"),
+        )
+        invalid = websocket_api.ERR_INVALID_FORMAT
+        if refused == "relay_cooldown_needs_sensor":
+            await _async_error(hass, connection, msg, invalid, "relay_cooldown_needs_sensor")
+            return
+        if refused is not None:
+            await _async_error(hass, connection, msg, invalid, "relay_cooldown_band")
+            return
     if "target" in msg or "margin" in msg:
         await heater.async_set_band(target=msg.get("target"), margin=msg.get("margin"))
     if "automatic" in msg:

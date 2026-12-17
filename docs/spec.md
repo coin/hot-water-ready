@@ -210,7 +210,9 @@ Optional, and only with a sensor for the relay's own temperature
 ([decision 18](decisions/0018-relay-cooldown.md)). When the relay reaches the pause temperature
 the element is switched off, even in the middle of heating, and switched on again once the relay
 is down to the resume temperature; in between it keeps doing what it was doing. An unknown relay
-temperature never holds the heater back. The status stays "heating" and the card says the heater
+temperature never holds the heater back. An administrator can switch it on or off and change the
+two temperatures on the card's settings sheet; the relay's sensor is picked only in the options.
+The status stays "heating" and the card says the heater
 is paused while the relay cools. A rest is part of the heating run the rate is learned from, so
 the lead grows to match. Not saved: after a restart the relay's temperature is read again.
 
@@ -248,7 +250,8 @@ Phone first. Everything it shows comes from one per-viewer snapshot the server b
     tags; totals (showers, heating windows); a heating bar per day; tapping a person highlights
     their times.
   - Settings sheet: target, margin (shown as where heating stops and starts again), automatic
-    control, who may switch off for everyone, the heating rate (4.2) and the solar comparison (7).
+    control, who may switch off for everyone, the heating rate (4.2), resting a hot relay (on or
+    off, the two temperatures and the relay's temperature now, 4.11) and the solar comparison (7).
 - **Member**: a greeting, their own ready times with *+* and away, a read-only line with the rest
   of the house today. The visibility switch is behind a ⚙ next to the title of one's own ready
   times.

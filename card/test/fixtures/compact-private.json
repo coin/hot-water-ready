@@ -79,6 +79,14 @@
           "used": 7.0,
           "window_days": 7
         },
+        "relay_cooldown": {
+          "enabled": false,
+          "pause": 70.0,
+          "relay_temperature": null,
+          "resting": false,
+          "resume": 60.0,
+          "sensor": null
+        },
         "solar": {
           "kwh": null,
           "minutes_saved": 0,
@@ -263,6 +271,14 @@
           "tank_litres": null,
           "used": 7.0,
           "window_days": 7
+        },
+        "relay_cooldown": {
+          "enabled": false,
+          "pause": 70.0,
+          "relay_temperature": null,
+          "resting": false,
+          "resume": 60.0,
+          "sensor": null
         },
         "solar": {
           "kwh": null,
@@ -502,6 +518,14 @@
           "tank_litres": null,
           "used": 7.0,
           "window_days": 7
+        },
+        "relay_cooldown": {
+          "enabled": false,
+          "pause": 70.0,
+          "relay_temperature": null,
+          "resting": false,
+          "resume": 60.0,
+          "sensor": null
         },
         "solar": {
           "kwh": null,

@@ -411,6 +411,12 @@
     },
     "fault_label_probes_disagree": {
       "message": "as duas sondas não concordam"
+    },
+    "relay_cooldown_needs_sensor": {
+      "message": "Para deixar o relé esfriar é preciso o sensor de temperatura do próprio relé."
+    },
+    "relay_cooldown_band": {
+      "message": "A temperatura de retomada precisa ficar pelo menos 2 °C abaixo da de pausa."
     }
   },
   "issues": {

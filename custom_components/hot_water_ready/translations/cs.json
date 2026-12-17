@@ -411,6 +411,12 @@
     },
     "fault_label_probes_disagree": {
       "message": "obě čidla si odporují"
+    },
+    "relay_cooldown_needs_sensor": {
+      "message": "K chlazení relé je potřeba čidlo teploty relé."
+    },
+    "relay_cooldown_band": {
+      "message": "Teplota obnovení musí být alespoň o 2 °C nižší než teplota pauzy."
     }
   },
   "issues": {

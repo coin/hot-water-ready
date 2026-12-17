@@ -411,6 +411,12 @@
     },
     "fault_label_probes_disagree": {
       "message": "de twee voelers komen niet overeen"
+    },
+    "relay_cooldown_needs_sensor": {
+      "message": "Om het relais te laten afkoelen is de temperatuursensor van het relais nodig."
+    },
+    "relay_cooldown_band": {
+      "message": "De hervattemperatuur moet minstens 2 °C onder de pauzetemperatuur liggen."
     }
   },
   "issues": {

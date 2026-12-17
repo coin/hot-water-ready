@@ -411,6 +411,12 @@
     },
     "fault_label_probes_disagree": {
       "message": "de to følere er uenige"
+    },
+    "relay_cooldown_needs_sensor": {
+      "message": "For at lade relæet køle af kræves relæets temperatursensor."
+    },
+    "relay_cooldown_band": {
+      "message": "Genoptagelsestemperaturen skal være mindst 2 °C under pausetemperaturen."
     }
   },
   "issues": {

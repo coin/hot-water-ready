@@ -53,6 +53,18 @@ export interface RateInfo {
   lead_cap_minutes: number;
 }
 
+/** Resting a hot relay (decision 18), for the settings sheet. */
+export interface RelayCooldownInfo {
+  /** The relay's temperature sensor, picked in the integration's settings; null without one. */
+  sensor: string | null;
+  enabled: boolean;
+  pause: number;
+  resume: number;
+  /** The relay's temperature now; null when unknown. */
+  relay_temperature: number | null;
+  resting: boolean;
+}
+
 /** The settings sheet, sent to administrators only. */
 export interface AdminSettings {
   /** The person entities who, besides admins, may switch the heater off for everyone. */
@@ -60,6 +72,8 @@ export interface AdminSettings {
   /** Whether the solar-aware rule is applied; off, it is only recorded (spec 4.3). */
   solar_aware: boolean;
   rate: RateInfo;
+  /** Absent from a server older than 0.1.19. */
+  relay_cooldown?: RelayCooldownInfo;
   /**
    * The last 30 days (spec 7). `kwh` is null without a measure of energy; `solar_windows` are
    * the windows the rule was applied to, and `solar_on_time` how many of them were on time.

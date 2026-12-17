@@ -411,6 +411,12 @@
     },
     "fault_label_probes_disagree": {
       "message": "de två givarna visar olika"
+    },
+    "relay_cooldown_needs_sensor": {
+      "message": "För att låta reläet svalna behövs reläets temperatursensor."
+    },
+    "relay_cooldown_band": {
+      "message": "Återupptagningstemperaturen måste vara minst 2 °C under paustemperaturen."
     }
   },
   "issues": {

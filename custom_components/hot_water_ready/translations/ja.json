@@ -411,6 +411,12 @@
     },
     "fault_label_probes_disagree": {
       "message": "2つのプローブの値が一致しない"
+    },
+    "relay_cooldown_needs_sensor": {
+      "message": "リレーを冷ますには、リレー自体の温度センサーが必要です。"
+    },
+    "relay_cooldown_band": {
+      "message": "再開温度は一時停止温度より 2 °C 以上低くしてください。"
     }
   },
   "issues": {

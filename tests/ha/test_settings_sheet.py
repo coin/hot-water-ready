@@ -60,6 +60,14 @@ async def test_an_admin_sees_the_settings_and_the_solar_comparison(
             "lead_margin_minutes": 15.0,
             "lead_cap_minutes": 240.0,
         },
+        "relay_cooldown": {
+            "sensor": None,
+            "enabled": False,
+            "pause": 70.0,
+            "resume": 60.0,
+            "relay_temperature": None,
+            "resting": False,
+        },
         "solar": {
             "windows": 0,
             "on_time": 0,

@@ -1,6 +1,6 @@
 # 18. Resting a hot relay
 
-Accepted 2026-12-17. Released in 0.1.18. Spec: [3.1](../spec.md#31-the-heater-config-entry),
+Accepted 2026-12-17. Released in 0.1.18; on the card's settings sheet in 0.1.19. Spec: [3.1](../spec.md#31-the-heater-config-entry),
 [4.11](../spec.md#411-resting-a-hot-relay).
 
 ## Context
@@ -24,7 +24,12 @@ separate automation cannot do it: the heater puts the relay back as it wants it 
    lead gets in practice, so the water is still ready on time once a few runs are learned.
 5. **What people see**: the status stays "heating"; the card's element line says the heater is
    paused while the relay cools; the snapshot and the diagnostics carry `relay_resting`.
-6. **Not saved**: after a restart the relay's temperature is read again; a relay between the two
+6. **On the card too** (0.1.19, asked after 0.1.18 shipped with the options only): the settings
+   sheet has the on/off switch, the two temperatures and the relay's temperature now. The relay's
+   sensor is chosen only in the options, as the card cannot pick an entity; without one the sheet
+   says where to set it. Each change is an option, so the entry reloads; the temperatures are sent
+   once the taps stop, as the fixed rate is.
+7. **Not saved**: after a restart the relay's temperature is read again; a relay between the two
    temperatures heats until it reaches the pause temperature.
 
 ## Consequences
