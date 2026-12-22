@@ -38,10 +38,20 @@ jobs:
       - name: Install
         run: |
           uv venv -p 3.14 .venv
-          uv pip install -p .venv/bin/python -r requirements_test.txt
+          py=.venv/bin/python
+          uv pip install -p $py -r requirements_test.txt
+          prerelease=
           if [ "${{ matrix.ha }}" = beta ]; then
-            uv pip install -p .venv/bin/python --prerelease allow -U pytest-homeassistant-custom-component
+            prerelease="--prerelease allow"
+            uv pip install -p $py $prerelease -U pytest-homeassistant-custom-component
           fi
+          # Home Assistant pins its own dependencies in package_constraints.txt, but a plain
+          # install never reads it, so a package that only arrives through another one
+          # (habluetooth, through home-assistant-bluetooth) floats to its newest release and
+          # can break the test plugin. Install again within those pins.
+          constraints=$($py -c 'import homeassistant, os; print(os.path.join(os.path.dirname(homeassistant.__file__), "package_constraints.txt"))')
+          phacc=$($py -c 'import importlib.metadata as m; print(m.version("pytest-homeassistant-custom-component"))')
+          uv pip install -p $py $prerelease -c "$constraints" "pytest-homeassistant-custom-component==$phacc"
       - name: Lint, types, tests, coverage
         run: HWR_PYTHON=.venv/bin/python scripts/check
 
