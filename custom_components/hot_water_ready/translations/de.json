@@ -242,11 +242,12 @@
           "middle_temperature_sensor": "Zweiter Fühler, weiter unten (optional)",
           "top_probe_height": "Höhe des Hauptfühlers (optional)",
           "middle_probe_height": "Höhe des zweiten Fühlers (optional)",
-          "relay_cooldown": "Heißes Relais abkühlen lassen"
+          "relay_cooldown": "Heißes Relais abkühlen lassen",
+          "circuit_limit": "Stromkreis unter seiner Grenze halten"
         },
         "data_description": {
           "keep_heating_gap_minutes": "So nah beieinanderliegende Bereitzeiten teilen sich ein Fenster, und der Boiler heizt durch, statt das Wasser dazwischen abkühlen zu lassen.",
-          "keep_hot_minutes": "Gezählt ab der Nachricht „Warmwasser bereit“; währenddessen bleibt das Wasser zwischen Ziel minus und plus Spielraum. 0: bei der Nachricht aufhören. Langes Drücken der Taste auf der Karte wählt für diese Anfrage eine andere Zeit, bis zu 120 Minuten.",
+          "keep_hot_minutes": "Gezählt ab der Nachricht „Warmwasser bereit“; währenddessen bleibt das Wasser zwischen Ziel minus und plus Spielraum. 0: bei der Nachricht aufhören. Langes Drücken der Taste auf der Karte wählt für diese Anfrage eine andere Zeit, bis zu 300 Minuten.",
           "cancel_people": "Zusätzlich zu den Administratoren. Wer angefragt hat, kann die eigene Anfrage immer abbrechen.",
           "rich_notifications": "Auf Handys mit der Home Assistant App ersetzt „Warmwasser bereit“ die Nachricht „heizt“, statt als zweite Nachricht zu kommen.",
           "power_sensor": "Mit einem Leistungssensor fallen auch ein Boiler, der keinen Strom zieht, und ein hängendes Relais auf.",
@@ -288,13 +289,31 @@
               "relay_temperature_sensor": "Die Temperatur im Relais oder Smart-Schalter, nicht die des Wassers.",
               "resume_temperature": "Mindestens 2 °C unter der Pausentemperatur, damit das Heizelement nicht bei jedem Messwert schaltet."
             }
+          },
+          "circuit_limit": {
+            "name": "Stromkreis unter seiner Grenze halten",
+            "description": "Für einen Sensor des Stroms im Stromkreis oder auf der Phase des Boilers. Wenn dieser Strom, das Heizelement mitgerechnet, in die Reserve vor der Grenze käme, wird das Heizelement ausgeschaltet, auch mitten im Heizen, bis wieder Platz dafür ist. Das Heizen dauert länger; der Start rückt nach vorn, sobald der Boiler es lernt.",
+            "data": {
+              "enabled": "Pausieren, wenn der Stromkreis nahe an seiner Grenze ist",
+              "current_sensor": "Strom im Stromkreis",
+              "limit_amps": "Grenze des Stromkreises",
+              "margin_amps": "Reserve"
+            },
+            "data_description": {
+              "enabled": "Standardmäßig aus. Braucht einen Stromsensor, etwa eine Phase eines Energiezählers.",
+              "current_sensor": "Der Strom im Stromkreis oder auf der Phase des Boilers, in Ampere, der Boiler eingeschlossen.",
+              "margin_amps": "Bleibt unter der Grenze frei. Das Heizelement schaltet erst mit 1 A mehr als das wieder ein, frühestens eine Minute nachdem der Stromkreis zuletzt voll war."
+            }
           }
         }
       }
     },
     "error": {
       "cooldown_needs_sensor": "Zum Abkühlen des Relais wird der Temperatursensor des Relais benötigt.",
-      "cooldown_band": "Die Fortsetzungstemperatur muss mindestens 2 °C unter der Pausentemperatur liegen."
+      "cooldown_band": "Die Fortsetzungstemperatur muss mindestens 2 °C unter der Pausentemperatur liegen.",
+      "circuit_needs_sensor": "Den Stromkreis unter seiner Grenze zu halten braucht einen Stromsensor.",
+      "circuit_needs_element": "Den Stromkreis unter seiner Grenze zu halten braucht die Leistung des Boilers: einen Leistungssensor oder die Watt des Heizelements.",
+      "circuit_margin": "Die Reserve muss kleiner als die Grenze sein."
     }
   },
   "exceptions": {

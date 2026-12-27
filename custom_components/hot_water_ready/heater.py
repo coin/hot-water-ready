@@ -27,9 +27,12 @@ from .actuator import Actuator, ClimateActuator, SwitchActuator
 from .const import (
     COLOURS,
     CONF_ADVANCED,
+    CONF_CIRCUIT_ENABLED,
+    CONF_CIRCUIT_LIMIT,
     CONF_CLIMATE,
     CONF_COLOUR,
     CONF_COOLDOWN_ENABLED,
+    CONF_CURRENT_SENSOR,
     CONF_ELEMENT_HEIGHT,
     CONF_ELEMENT_WATTS,
     CONF_FAULT_RECIPIENTS,
@@ -37,6 +40,8 @@ from .const import (
     CONF_HEATING_RATE,
     CONF_KEEP_HEATING_GAP,
     CONF_KEEP_HOT,
+    CONF_LIMIT_AMPS,
+    CONF_MARGIN_AMPS,
     CONF_MAX_TEMPERATURE,
     CONF_MIDDLE_PROBE_HEIGHT,
     CONF_MIDDLE_SENSOR,
@@ -62,6 +67,7 @@ from .const import (
     SUBENTRY_MEMBER,
     signal_heater_updated,
 )
+from .core.circuit import CircuitGuard, CircuitSettings, element_amps, limits_are_valid
 from .core.cluster import Tank
 from .core.comparison import Recorder, Verdict, verdict
 from .core.controller import (
@@ -116,6 +122,7 @@ from .storage import HeaterData, HeaterStore, away_to_dict, ready_time_to_dict
 _LOGGER = logging.getLogger(__name__)
 
 TICK = timedelta(seconds=30)
+ELEMENT_SEEN_MIN_W = 100.0  # a reading above this, with the element on, is the element's power
 HORIZON = timedelta(days=8)  # far enough to find next week's ready time
 
 type Listener = Callable[[], None]
@@ -224,6 +231,9 @@ class Heater:
         self._probes = ProbeWatch(data.probes)
         self._cooldown = RelayCooldown(self._cooldown_settings())
         self._resting = False  # the element held off this step only to rest the relay
+        self._circuit = CircuitGuard(self._circuit_settings())
+        self._circuit_paused = False  # the element held off this step only for the circuit
+        self._element_watts_seen: float | None = None  # the power read while the element was on
 
     # ------------------------------------------------------------------ what it is
 
@@ -404,6 +414,42 @@ class Heater:
         """The relay's own temperature, when cool-down is configured with one."""
         cooldown = self.entry.options.get(CONF_RELAY_COOLDOWN) or {}
         return cooldown.get(CONF_RELAY_TEMPERATURE_SENSOR) or None
+
+    def _circuit_settings(self) -> CircuitSettings | None:
+        """The circuit limit (decision 19): None unless switched on, with its sensor, and sane."""
+        circuit = self.entry.options.get(CONF_CIRCUIT_LIMIT) or {}
+        if not circuit.get(CONF_CIRCUIT_ENABLED) or not self._current_sensor:
+            return None
+        try:
+            limit = float(circuit[CONF_LIMIT_AMPS])
+            margin = float(circuit[CONF_MARGIN_AMPS])
+        except KeyError, TypeError, ValueError:
+            _LOGGER.warning("Circuit limit left off: its amperes are missing")
+            return None
+        if not limits_are_valid(limit, margin):
+            _LOGGER.warning(
+                "Circuit limit left off: margin %s leaves no room under %s", margin, limit
+            )
+            return None
+        return CircuitSettings(limit=limit, margin=margin)
+
+    @property
+    def _current_sensor(self) -> str | None:
+        """The current on the heater's circuit or phase, when the circuit limit has one."""
+        circuit = self.entry.options.get(CONF_CIRCUIT_LIMIT) or {}
+        return circuit.get(CONF_CURRENT_SENSOR) or None
+
+    def _element_watts(self) -> float | None:
+        """The element's power: as last measured while on, else the tank's element option."""
+        if self._element_watts_seen is not None:
+            return self._element_watts_seen
+        watts = self.entry.options.get(CONF_ELEMENT_WATTS)
+        return float(watts) if watts else None
+
+    @property
+    def circuit_paused(self) -> bool:
+        """Whether the element is off right now only to keep the circuit under its limit."""
+        return self._circuit_paused
 
     @property
     def relay_resting(self) -> bool:
@@ -1050,6 +1096,8 @@ class Heater:
             watched.append(self._power_sensor)
         if self._cooldown.settings is not None and self._relay_sensor:
             watched.append(self._relay_sensor)
+        if self._circuit.settings is not None and self._current_sensor:
+            watched.append(self._current_sensor)
         self.entry.async_on_unload(
             async_track_state_change_event(self.hass, watched, self._on_state_change)
         )
@@ -1108,8 +1156,18 @@ class Heater:
         wanted = decision.relay_on and not self._guard.blocks_heating
         cooling = self._cooldown.step(self._number(self._relay_sensor))
         self._resting = self.automatic and wanted and cooling
+        power = self._number(self._power_sensor)
+        if element and power is not None and power > ELEMENT_SEEN_MIN_W:
+            self._element_watts_seen = power
+        crowded = self._circuit.step(
+            now=now,
+            current=self._number(self._current_sensor),
+            element=element_amps(self._element_watts()),
+            element_on=element,
+        )
+        self._circuit_paused = self.automatic and wanted and crowded
         if self.automatic:
-            self._apply(wanted and not cooling)
+            self._apply(wanted and not cooling and not crowded)
         for fault in report.raised:
             self._raise_issue(fault)
         for fault in report.cleared:
@@ -1143,8 +1201,9 @@ class Heater:
             now=now,
             temperature=self.lead_temperature,
             # A rest is part of the run (decision 18): the rate learned is the one the lead
-            # gets in practice, rests included, so the water is still ready on time.
-            heating=heating or self._resting,
+            # gets in practice, rests included, so the water is still ready on time. A pause for
+            # the circuit (decision 19) counts the same way.
+            heating=heating or self._resting or self._circuit_paused,
             sun_up=is_up(self.hass, dt_util.as_utc(now)),
             fault=fault,
         )
@@ -1481,6 +1540,7 @@ class Heater:
             "not_rising_checked": self.not_rising_checked,
             "element_on": None if hidden else self.element_heating,
             "relay_resting": None if hidden else self.relay_resting,
+            "circuit_paused": None if hidden else self.circuit_paused,
             "power_w": None if hidden else self._number(self._power_sensor),
             "heat_now_blocked": bool(self.faults & BLOCKING),
             "automatic": self.automatic,

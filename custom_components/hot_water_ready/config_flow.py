@@ -22,9 +22,12 @@ from .actuator import thermostat_supported
 from .const import (
     COLOURS,
     CONF_ADVANCED,
+    CONF_CIRCUIT_ENABLED,
+    CONF_CIRCUIT_LIMIT,
     CONF_CLIMATE,
     CONF_COLOUR,
     CONF_COOLDOWN_ENABLED,
+    CONF_CURRENT_SENSOR,
     CONF_ELEMENT_HEIGHT,
     CONF_ELEMENT_WATTS,
     CONF_FAULT_RECIPIENTS,
@@ -32,6 +35,8 @@ from .const import (
     CONF_HEATING_RATE,
     CONF_KEEP_HEATING_GAP,
     CONF_KEEP_HOT,
+    CONF_LIMIT_AMPS,
+    CONF_MARGIN_AMPS,
     CONF_MAX_TEMPERATURE,
     CONF_MIDDLE_PROBE_HEIGHT,
     CONF_MIDDLE_SENSOR,
@@ -56,6 +61,14 @@ from .const import (
     HEATER_CLIMATE,
     HEATER_SWITCH,
     SUBENTRY_MEMBER,
+)
+from .core.circuit import (
+    DEFAULT_LIMIT,
+    DEFAULT_MARGIN,
+    MAX_LIMIT,
+    MAX_MARGIN,
+    MIN_LIMIT,
+    limits_are_valid,
 )
 from .core.controller import MAX_KEEP_HOT_MINUTES, Settings
 from .core.cooldown import (
@@ -380,14 +393,55 @@ def _cooldown_errors(cooldown: dict[str, Any]) -> dict[str, str]:
     return {}
 
 
+def _circuit_fields(current: dict[str, Any]) -> dict[Any, Any]:
+    """The circuit limit (decision 19): off unless chosen, and only with a current sensor."""
+    return {
+        probatio.Required(
+            CONF_CIRCUIT_ENABLED, default=bool(current.get(CONF_CIRCUIT_ENABLED, False))
+        ): selector.BooleanSelector(),
+        probatio.Optional(
+            CONF_CURRENT_SENSOR,
+            description={"suggested_value": current.get(CONF_CURRENT_SENSOR)},
+        ): selector.EntitySelector(
+            selector.EntitySelectorConfig(domain="sensor", device_class=SensorDeviceClass.CURRENT)
+        ),
+        probatio.Required(
+            CONF_LIMIT_AMPS, default=current.get(CONF_LIMIT_AMPS, DEFAULT_LIMIT)
+        ): _box(MIN_LIMIT, MAX_LIMIT, 0.5, "A"),
+        probatio.Required(
+            CONF_MARGIN_AMPS, default=current.get(CONF_MARGIN_AMPS, DEFAULT_MARGIN)
+        ): _box(0, MAX_MARGIN, 0.5, "A"),
+    }
+
+
+def _circuit_errors(user_input: dict[str, Any]) -> dict[str, str]:
+    """Switched on without a current sensor, without the element's power, or with no room."""
+    circuit = user_input.get(CONF_CIRCUIT_LIMIT, {})
+    if not circuit.get(CONF_CIRCUIT_ENABLED):
+        return {}
+    if not circuit.get(CONF_CURRENT_SENSOR):
+        return {"base": "circuit_needs_sensor"}
+    if not user_input.get(CONF_POWER_SENSOR) and not user_input.get(CONF_ELEMENT_WATTS):
+        return {"base": "circuit_needs_element"}
+    limit = float(circuit.get(CONF_LIMIT_AMPS, DEFAULT_LIMIT))
+    margin = float(circuit.get(CONF_MARGIN_AMPS, DEFAULT_MARGIN))
+    if not limits_are_valid(limit, margin):
+        return {"base": "circuit_margin"}
+    return {}
+
+
 class HeaterOptionsFlow(OptionsFlow):
     """Settings that rarely change (spec 3.1)."""
 
     async def async_step_init(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
         """The keep-heating-through gap, the solar rule, the rate, who may switch off..."""
         errors: dict[str, str] = {}
+        cooldown_errors: dict[str, str] = {}
+        circuit_errors: dict[str, str] = {}
         if user_input is not None:
-            errors = _cooldown_errors(user_input.get(CONF_RELAY_COOLDOWN, {}))
+            cooldown_errors = _cooldown_errors(user_input.get(CONF_RELAY_COOLDOWN, {}))
+            circuit_errors = _circuit_errors(user_input)
+            errors = cooldown_errors or circuit_errors
         if user_input is not None and not errors:
             # A cleared field is left out of user_input; it means nobody listed, or no sensor.
             data = {
@@ -500,7 +554,11 @@ class HeaterOptionsFlow(OptionsFlow):
                 ),
                 probatio.Optional(CONF_RELAY_COOLDOWN): section(
                     probatio.Schema(_cooldown_fields(options.get(CONF_RELAY_COOLDOWN, {}))),
-                    {"collapsed": not errors},
+                    {"collapsed": not cooldown_errors},
+                ),
+                probatio.Optional(CONF_CIRCUIT_LIMIT): section(
+                    probatio.Schema(_circuit_fields(options.get(CONF_CIRCUIT_LIMIT, {}))),
+                    {"collapsed": not circuit_errors},
                 ),
                 probatio.Optional(
                     CONF_SWITCH_OFF_PEOPLE,

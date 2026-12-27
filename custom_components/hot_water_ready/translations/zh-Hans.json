@@ -242,11 +242,12 @@
           "middle_temperature_sensor": "第二个探头，位置较低（可选）",
           "top_probe_height": "主探头的高度（可选）",
           "middle_probe_height": "第二个探头的高度（可选）",
-          "relay_cooldown": "让发热的继电器降温"
+          "relay_cooldown": "让发热的继电器降温",
+          "circuit_limit": "让电路保持在上限以下"
         },
         "data_description": {
           "keep_heating_gap_minutes": "间隔这么近的就绪时间会合并为一个时段，热水器持续加热，而不是让水在中间变凉。",
-          "keep_hot_minutes": "从“热水已就绪”消息开始计算；其间水温保持在目标温度上下一个余量的范围内。0：在消息发出时停止。长按卡片上的按钮可为该请求另选时长，最多 120 分钟。",
+          "keep_hot_minutes": "从“热水已就绪”消息开始计算；其间水温保持在目标温度上下一个余量的范围内。0：在消息发出时停止。长按卡片上的按钮可为该请求另选时长，最多 300 分钟。",
           "cancel_people": "管理员之外的人。发起请求的人始终可以取消自己的请求。",
           "rich_notifications": "在装有 Home Assistant 应用的手机上，“热水已就绪”会替换“加热中”，而不是作为第二条消息发送。",
           "power_sensor": "有了功率传感器，也能发现不耗电的热水器和卡在接通状态的继电器。",
@@ -288,13 +289,31 @@
               "relay_temperature_sensor": "继电器或智能开关内部的温度，不是水温。",
               "resume_temperature": "至少比暂停温度低 2 °C，以免每次读数都开关加热元件。"
             }
+          },
+          "circuit_limit": {
+            "name": "让电路保持在上限以下",
+            "description": "用于热水器所在电路或相线的电流传感器。当包括加热元件在内的电流将进入上限的余量时，即使正在加热也会关闭加热元件，直到重新有余量为止。加热时间会变长；随着热水器学习，开始时间会提前。",
+            "data": {
+              "enabled": "电路接近上限时暂停",
+              "current_sensor": "电路电流",
+              "limit_amps": "电路上限",
+              "margin_amps": "余量"
+            },
+            "data_description": {
+              "enabled": "默认关闭。需要电流传感器，例如电能表的一相。",
+              "current_sensor": "热水器所在电路或相线的电流（安培，包括热水器）。",
+              "margin_amps": "在上限以下保留的电流。只有比这多出 1 A 的余量、且距电路上次满载至少一分钟后，加热元件才会重新开启。"
+            }
           }
         }
       }
     },
     "error": {
       "cooldown_needs_sensor": "让继电器降温需要继电器自身的温度传感器。",
-      "cooldown_band": "恢复温度必须比暂停温度至少低 2 °C。"
+      "cooldown_band": "恢复温度必须比暂停温度至少低 2 °C。",
+      "circuit_needs_sensor": "让电路保持在上限以下需要电流传感器。",
+      "circuit_needs_element": "让电路保持在上限以下需要热水器的功率：功率传感器或加热元件的瓦数。",
+      "circuit_margin": "余量必须小于上限。"
     }
   },
   "exceptions": {

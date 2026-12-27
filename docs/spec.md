@@ -60,6 +60,8 @@ Chosen in the setup flow; the heater setup changes with *Reconfigure*, the rest 
 - Advanced, collapsed: fault thresholds (defaults in 4.8).
 - Resting a hot relay, collapsed, off by default: the relay's own temperature sensor and the pause
   and resume temperatures (default 70 °C and 60 °C, at least 2 °C apart) (4.11).
+- Keeping the circuit under its limit, collapsed, off by default: a current sensor, the limit and
+  the margin (default 25 A and 2 A); needs the power sensor or the element's watts (4.12).
 
 On Home Assistant 2026.10 the flows use a menu or a second step where 2026.11 could hide fields
 with `visible` (see 8).
@@ -153,8 +155,8 @@ calling user, else nobody (the card still shows it).
 After the "ready" message the band keeps the water hot for the keep time, then the heater stops,
 mid-band if need be, with no message. Each person's time starts at their own message, and they
 leave the request when it is up ([decision 16](decisions/0016-heat-now-own-temperature.md)).
-Holding the card's button for half a second (or its ⋯ button) offers 5, 15 or 30 min, 1 or 2 h
-for that request only, never above 2 h. A request nobody has been told about is given up after
+Holding the card's button for half a second (or its ⋯ button) offers 5, 15 or 30 min, 1, 2 or 5 h
+for that request only, never above 5 h. A request nobody has been told about is given up after
 255 min (the lead cap plus the lead margin).
 
 An admin (or an automation) may ask for a temperature of their own, 30 to 45 °C, above or below
@@ -215,6 +217,19 @@ two temperatures on the card's settings sheet; the relay's sensor is picked only
 The status stays "heating" and the card says the heater
 is paused while the relay cools. A rest is part of the heating run the rate is learned from, so
 the lead grows to match. Not saved: after a restart the relay's temperature is read again.
+
+### 4.12 Keeping the circuit under its limit
+
+Optional, and only with a current sensor on the heater's circuit or phase
+([decision 19](decisions/0019-circuit-limit.md)). The element's own current is its power as last
+measured while on, else the element's watts, over 230 V. With the element on, the reading is
+compared as it is; with it off, the element's current is added. When that is above the limit minus
+the margin, the element is switched off, even in the middle of heating, or not switched on. It
+comes back once the same sum is at least 1 A further below, and at least a minute after the
+circuit was last too full. An unknown current never holds the heater back. The status stays
+"heating", the card says the heater is paused because the circuit is near its limit, and the
+snapshot and diagnostics carry `circuit_paused`. A pause is part of the heating run the rate is
+learned from. Not saved: after a restart the current is read again.
 
 ## 5. What Home Assistant shows
 

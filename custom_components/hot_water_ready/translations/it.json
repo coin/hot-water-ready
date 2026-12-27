@@ -242,11 +242,12 @@
           "middle_temperature_sensor": "Seconda sonda, più in basso (facoltativo)",
           "top_probe_height": "Altezza della sonda principale (facoltativo)",
           "middle_probe_height": "Altezza della seconda sonda (facoltativo)",
-          "relay_cooldown": "Far raffreddare un relè caldo"
+          "relay_cooldown": "Far raffreddare un relè caldo",
+          "circuit_limit": "Tenere il circuito sotto il suo limite"
         },
         "data_description": {
           "keep_heating_gap_minutes": "Gli orari così vicini condividono un'unica finestra e lo scaldacqua continua a scaldare, invece di lasciare raffreddare l'acqua nel frattempo.",
-          "keep_hot_minutes": "Contato dal messaggio «acqua calda pronta»; nel frattempo l'acqua viene mantenuta tra l'obiettivo meno e più il margine. 0: si ferma al messaggio. Tenendo premuto il pulsante della scheda si sceglie un'altra durata per quella richiesta, fino a 120 minuti.",
+          "keep_hot_minutes": "Contato dal messaggio «acqua calda pronta»; nel frattempo l'acqua viene mantenuta tra l'obiettivo meno e più il margine. 0: si ferma al messaggio. Tenendo premuto il pulsante della scheda si sceglie un'altra durata per quella richiesta, fino a 300 minuti.",
           "cancel_people": "Oltre agli amministratori. Chi ha fatto la richiesta può sempre annullarla.",
           "rich_notifications": "Sui telefoni con l'app Home Assistant, «Acqua calda pronta» sostituisce «in riscaldamento» invece di arrivare come secondo messaggio.",
           "power_sensor": "Con un sensore di potenza vengono rilevati anche uno scaldacqua che non assorbe nulla e un relè bloccato acceso.",
@@ -288,13 +289,31 @@
               "relay_temperature_sensor": "La temperatura all'interno del relè o dell'interruttore smart, non quella dell'acqua.",
               "resume_temperature": "Almeno 2 °C sotto la temperatura di pausa, così la resistenza non si accende e spegne a ogni lettura."
             }
+          },
+          "circuit_limit": {
+            "name": "Tenere il circuito sotto il suo limite",
+            "description": "Per un sensore della corrente sul circuito o sulla fase dello scaldabagno. Quando quella corrente, resistenza compresa, arriverebbe al margine del limite, la resistenza viene spenta, anche a metà riscaldamento, finché non c'è di nuovo spazio per lei. Il riscaldamento dura di più; la partenza si anticipa man mano che lo scaldabagno lo impara.",
+            "data": {
+              "enabled": "Mettere in pausa quando il circuito è vicino al limite",
+              "current_sensor": "Corrente del circuito",
+              "limit_amps": "Limite del circuito",
+              "margin_amps": "Margine"
+            },
+            "data_description": {
+              "enabled": "Disattivato di base. Serve un sensore di corrente, come una fase di un contatore di energia.",
+              "current_sensor": "La corrente del circuito o della fase dello scaldabagno, in ampere, scaldabagno compreso.",
+              "margin_amps": "Lasciato libero sotto il limite. La resistenza si riaccende solo con 1 A in più di questo, almeno un minuto dopo che il circuito era pieno."
+            }
           }
         }
       }
     },
     "error": {
       "cooldown_needs_sensor": "Per far raffreddare il relè serve il sensore di temperatura del relè.",
-      "cooldown_band": "La temperatura di ripresa deve essere almeno 2 °C sotto quella di pausa."
+      "cooldown_band": "La temperatura di ripresa deve essere almeno 2 °C sotto quella di pausa.",
+      "circuit_needs_sensor": "Tenere il circuito sotto il limite richiede un sensore di corrente.",
+      "circuit_needs_element": "Tenere il circuito sotto il limite richiede la potenza dello scaldabagno: un sensore di potenza o i watt della resistenza.",
+      "circuit_margin": "Il margine deve essere minore del limite."
     }
   },
   "exceptions": {

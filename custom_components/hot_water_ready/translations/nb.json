@@ -242,11 +242,12 @@
           "middle_temperature_sensor": "Andre føler, lenger ned (valgfritt)",
           "top_probe_height": "Høyden på hovedføleren (valgfritt)",
           "middle_probe_height": "Høyden på den andre føleren (valgfritt)",
-          "relay_cooldown": "La et varmt relé kjøle seg ned"
+          "relay_cooldown": "La et varmt relé kjøle seg ned",
+          "circuit_limit": "Hold kursen under grensen sin"
         },
         "data_description": {
           "keep_heating_gap_minutes": "Klartider så nær hverandre deler ett vindu, og berederen fortsetter å varme i stedet for å la vannet kjøles ned imellom.",
-          "keep_hot_minutes": "Regnes fra meldingen «varmtvannet er klart»; i mellomtiden holdes vannet mellom målet minus og pluss marginen. 0: stopp ved meldingen. Hold inne knappen på kortet for å velge en annen tid for den forespørselen, opptil 120 minutter.",
+          "keep_hot_minutes": "Regnes fra meldingen «varmtvannet er klart»; i mellomtiden holdes vannet mellom målet minus og pluss marginen. 0: stopp ved meldingen. Hold inne knappen på kortet for å velge en annen tid for den forespørselen, opptil 300 minutter.",
           "cancel_people": "I tillegg til administratorene. Den som ba om varmtvann, kan alltid avbryte sin egen forespørsel.",
           "rich_notifications": "På telefoner med Home Assistant-appen erstatter «Varmtvannet er klart» meldingen «varmer» i stedet for å komme som en ny melding.",
           "power_sensor": "Med en effektsensor oppdages også en bereder som ikke trekker strøm, og et relé som har hengt seg i påslått stilling.",
@@ -288,13 +289,31 @@
               "relay_temperature_sensor": "Temperaturen inne i reléet eller den smarte bryteren, ikke vannets.",
               "resume_temperature": "Minst 2 °C under pausetemperaturen, slik at elementet ikke slår av og på ved hver måling."
             }
+          },
+          "circuit_limit": {
+            "name": "Hold kursen under grensen sin",
+            "description": "For en sensor for strømmen på varmtvannsberederens kurs eller fase. Når den strømmen, elementet medregnet, ville komme innenfor marginen til grensen, slås elementet av, også midt i en oppvarming, til det igjen er plass til det. Oppvarmingen tar lengre tid; starten kommer tidligere etter hvert som berederen lærer det.",
+            "data": {
+              "enabled": "Sett på pause når kursen er nær grensen",
+              "current_sensor": "Strøm på kursen",
+              "limit_amps": "Kursens grense",
+              "margin_amps": "Margin"
+            },
+            "data_description": {
+              "enabled": "Av som standard. Trenger en strømsensor, for eksempel én fase av en energimåler.",
+              "current_sensor": "Strømmen på berederens kurs eller fase, i ampere, berederen medregnet.",
+              "margin_amps": "Holdes ledig under grensen. Elementet slås først på igjen med 1 A mer enn dette, minst ett minutt etter at kursen sist var full."
+            }
           }
         }
       }
     },
     "error": {
       "cooldown_needs_sensor": "For å la reléet kjøle seg ned trengs reléets temperatursensor.",
-      "cooldown_band": "Gjenopptakstemperaturen må være minst 2 °C under pausetemperaturen."
+      "cooldown_band": "Gjenopptakstemperaturen må være minst 2 °C under pausetemperaturen.",
+      "circuit_needs_sensor": "Å holde kursen under grensen trenger en strømsensor.",
+      "circuit_needs_element": "Å holde kursen under grensen trenger berederens effekt: en effektsensor eller elementets watt.",
+      "circuit_margin": "Marginen må være mindre enn grensen."
     }
   },
   "exceptions": {

@@ -47,6 +47,7 @@ export const ja: Record<TextKey, string> = {
   "element.on": "ヒーター オン",
   "element.off": "ヒーター オフ",
   "element.resting": "リレーを冷ますためヒーターを一時停止中",
+  "element.circuit": "回路が上限に近いためヒーターを一時停止中",
   "cooldown.title": "熱くなったリレーを冷ます",
   "cooldown.enable": "熱くなったらリレーを冷ます",
   "cooldown.hint": "一時停止温度を超えると、リレーが再開温度まで下がるまで加熱を止めます。加熱に時間がかかります。",

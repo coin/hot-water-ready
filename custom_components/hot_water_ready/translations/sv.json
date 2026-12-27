@@ -242,11 +242,12 @@
           "middle_temperature_sensor": "Andra givaren, längre ner (valfritt)",
           "top_probe_height": "Huvudgivarens höjd (valfritt)",
           "middle_probe_height": "Andra givarens höjd (valfritt)",
-          "relay_cooldown": "Låt ett varmt relä svalna"
+          "relay_cooldown": "Låt ett varmt relä svalna",
+          "circuit_limit": "Håll gruppen under sin gräns"
         },
         "data_description": {
           "keep_heating_gap_minutes": "Klartider så här nära varandra delar ett fönster, och beredaren fortsätter värma i stället för att låta vattnet svalna emellan.",
-          "keep_hot_minutes": "Räknas från meddelandet ”varmvattnet klart”; under tiden hålls vattnet mellan målet minus och plus marginalen. 0: stoppa vid meddelandet. Håll in kortets knapp för att välja en annan tid för den begäran, upp till 120 minuter.",
+          "keep_hot_minutes": "Räknas från meddelandet ”varmvattnet klart”; under tiden hålls vattnet mellan målet minus och plus marginalen. 0: stoppa vid meddelandet. Håll in kortets knapp för att välja en annan tid för den begäran, upp till 300 minuter.",
           "cancel_people": "Utöver administratörerna. Den som bad om varmvatten kan alltid avbryta sin egen begäran.",
           "rich_notifications": "På telefoner med Home Assistant-appen ersätter ”Varmvattnet klart” meddelandet ”värmer” i stället för att komma som ett andra meddelande.",
           "power_sensor": "Med en effektsensor upptäcks också en beredare som inte drar någon ström och ett relä som fastnat i tillslaget läge.",
@@ -288,13 +289,31 @@
               "relay_temperature_sensor": "Temperaturen inne i reläet eller den smarta brytaren, inte vattnets.",
               "resume_temperature": "Minst 2 °C under paustemperaturen, så att elementet inte slår av och på vid varje mätning."
             }
+          },
+          "circuit_limit": {
+            "name": "Håll gruppen under sin gräns",
+            "description": "För en sensor för strömmen på varmvattenberedarens grupp eller fas. När den strömmen, elementet medräknat, skulle komma inom marginalen till gränsen stängs elementet av, även mitt i en uppvärmning, tills det åter finns plats för det. Uppvärmningen tar längre tid; starten flyttas tidigare när beredaren lär sig det.",
+            "data": {
+              "enabled": "Pausa när gruppen är nära sin gräns",
+              "current_sensor": "Ström på gruppen",
+              "limit_amps": "Gruppens gräns",
+              "margin_amps": "Marginal"
+            },
+            "data_description": {
+              "enabled": "Av som standard. Behöver en strömsensor, till exempel en fas av en energimätare.",
+              "current_sensor": "Strömmen på beredarens grupp eller fas, i ampere, beredaren inräknad.",
+              "margin_amps": "Hålls ledig under gränsen. Elementet slås på igen först med 1 A mer än detta, minst en minut efter att gruppen senast var full."
+            }
           }
         }
       }
     },
     "error": {
       "cooldown_needs_sensor": "För att låta reläet svalna behövs reläets temperatursensor.",
-      "cooldown_band": "Återupptagningstemperaturen måste vara minst 2 °C under paustemperaturen."
+      "cooldown_band": "Återupptagningstemperaturen måste vara minst 2 °C under paustemperaturen.",
+      "circuit_needs_sensor": "Att hålla gruppen under sin gräns kräver en strömsensor.",
+      "circuit_needs_element": "Att hålla gruppen under sin gräns kräver beredarens effekt: en effektsensor eller elementets watt.",
+      "circuit_margin": "Marginalen måste vara mindre än gränsen."
     }
   },
   "exceptions": {

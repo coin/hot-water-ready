@@ -242,11 +242,12 @@
           "middle_temperature_sensor": "Segunda sonda, mais abaixo (opcional)",
           "top_probe_height": "Altura da sonda principal (opcional)",
           "middle_probe_height": "Altura da segunda sonda (opcional)",
-          "relay_cooldown": "Deixar o relé arrefecer"
+          "relay_cooldown": "Deixar o relé arrefecer",
+          "circuit_limit": "Manter o circuito abaixo do limite"
         },
         "data_description": {
           "keep_heating_gap_minutes": "Horários assim próximos partilham uma janela e o aquecedor continua a aquecer, em vez de deixar a água arrefecer entre eles.",
-          "keep_hot_minutes": "Conta a partir da mensagem \"água quente pronta\"; entretanto a água fica entre o alvo menos e mais a margem. 0: pára com a mensagem. Manter o botão do cartão premido escolhe outro tempo para esse pedido, até 120 minutos.",
+          "keep_hot_minutes": "Conta a partir da mensagem \"água quente pronta\"; entretanto a água fica entre o alvo menos e mais a margem. 0: pára com a mensagem. Manter o botão do cartão premido escolhe outro tempo para esse pedido, até 300 minutos.",
           "cancel_people": "Além dos administradores. Quem pediu pode sempre cancelar o seu próprio pedido.",
           "rich_notifications": "Nos telemóveis com a aplicação Home Assistant, \"Duche pronto\" substitui \"a aquecer\" em vez de chegar como segunda mensagem.",
           "power_sensor": "Com um sensor de potência, também se detectam um aquecedor que não consome e um relé preso ligado.",
@@ -288,13 +289,31 @@
               "relay_temperature_sensor": "A temperatura dentro do relé ou do interruptor inteligente, não a da água.",
               "resume_temperature": "Pelo menos 2 °C abaixo da temperatura de pausa, para a resistência não ligar e desligar a cada leitura."
             }
+          },
+          "circuit_limit": {
+            "name": "Manter o circuito abaixo do limite",
+            "description": "Para um sensor da corrente no circuito ou na fase do aquecedor. Quando essa corrente, contando com a resistência, chegaria à margem do limite, a resistência é desligada, mesmo a meio de um aquecimento, até voltar a haver folga para ela. O aquecimento demora mais; o início passa a ser mais cedo à medida que o aquecedor o aprende.",
+            "data": {
+              "enabled": "Pausar quando o circuito está perto do limite",
+              "current_sensor": "Corrente no circuito",
+              "limit_amps": "Limite do circuito",
+              "margin_amps": "Margem"
+            },
+            "data_description": {
+              "enabled": "Desligado por omissão. Precisa de um sensor de corrente, como uma fase de um contador de energia.",
+              "current_sensor": "A corrente no circuito ou na fase onde está o aquecedor, em amperes, com o aquecedor incluído.",
+              "margin_amps": "Fica livre abaixo do limite. A resistência só volta a ligar com 1 A a mais do que isto, pelo menos um minuto depois de o circuito ter estado cheio."
+            }
           }
         }
       }
     },
     "error": {
       "cooldown_needs_sensor": "Para deixar o relé arrefecer é preciso o sensor de temperatura do próprio relé.",
-      "cooldown_band": "A temperatura de retoma tem de ficar pelo menos 2 °C abaixo da de pausa."
+      "cooldown_band": "A temperatura de retoma tem de ficar pelo menos 2 °C abaixo da de pausa.",
+      "circuit_needs_sensor": "Manter o circuito abaixo do limite precisa de um sensor de corrente.",
+      "circuit_needs_element": "Manter o circuito abaixo do limite precisa da potência do aquecedor: um sensor de potência ou os watts da resistência.",
+      "circuit_margin": "A margem tem de ser menor do que o limite."
     }
   },
   "exceptions": {

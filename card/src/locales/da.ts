@@ -47,6 +47,7 @@ export const da: Record<TextKey, string> = {
   "element.on": "Varmelegeme tændt",
   "element.off": "Varmelegeme slukket",
   "element.resting": "Element sat på pause, mens relæet køler af",
+  "element.circuit": "Element sat på pause: kredsen er tæt på sin grænse",
   "cooldown.title": "Lad et varmt relæ køle af",
   "cooldown.enable": "Lad relæet køle af, når det bliver varmt",
   "cooldown.hint": "Over pausetemperaturen stopper opvarmningen, indtil relæet er kølet ned til genoptagelsestemperaturen. Opvarmningen tager længere tid.",

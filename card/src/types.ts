@@ -115,6 +115,7 @@ export interface HeaterSnapshot {
   element_on: boolean | null;
   /** The element is off only so a hot relay can cool down (decision 18); null when hidden. */
   relay_resting?: boolean | null;
+  circuit_paused?: boolean | null;
   /** What the element draws now, from the power sensor; null without one. */
   power_w: number | null;
   /** Off: the heater is run by hand. */

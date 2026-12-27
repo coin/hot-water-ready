@@ -47,6 +47,7 @@ export const es: Record<TextKey, string> = {
   "element.on": "Resistencia encendida",
   "element.off": "Resistencia apagada",
   "element.resting": "Resistencia en pausa mientras el relé se enfría",
+  "element.circuit": "Resistencia en pausa: el circuito está cerca de su límite",
   "cooldown.title": "Dejar enfriar un relé caliente",
   "cooldown.enable": "Dejar enfriar el relé cuando se calienta",
   "cooldown.hint": "Por encima de la temperatura de pausa la resistencia se detiene hasta que el relé baja a la temperatura de reanudación. El calentamiento tarda más.",

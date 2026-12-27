@@ -242,11 +242,12 @@
           "middle_temperature_sensor": "Segunda sonda, más abajo (opcional)",
           "top_probe_height": "Altura de la sonda principal (opcional)",
           "middle_probe_height": "Altura de la segunda sonda (opcional)",
-          "relay_cooldown": "Dejar enfriar un relé caliente"
+          "relay_cooldown": "Dejar enfriar un relé caliente",
+          "circuit_limit": "Mantener el circuito bajo su límite"
         },
         "data_description": {
           "keep_heating_gap_minutes": "Las horas así de cercanas comparten una sola franja y el calentador sigue calentando, en lugar de dejar que el agua se enfríe entre ellas.",
-          "keep_hot_minutes": "Se cuenta desde el mensaje «agua caliente lista»; mientras tanto el agua se mantiene entre el objetivo menos y más el margen. 0: parar con el mensaje. Mantener pulsado el botón de la tarjeta elige otra duración para esa petición, hasta 120 minutos.",
+          "keep_hot_minutes": "Se cuenta desde el mensaje «agua caliente lista»; mientras tanto el agua se mantiene entre el objetivo menos y más el margen. 0: parar con el mensaje. Mantener pulsado el botón de la tarjeta elige otra duración para esa petición, hasta 300 minutos.",
           "cancel_people": "Además de los administradores. Quien lo pidió siempre puede cancelar su propia petición.",
           "rich_notifications": "En los móviles con la aplicación de Home Assistant, «Agua caliente lista» sustituye a «calentando» en lugar de llegar como un segundo mensaje.",
           "power_sensor": "Con un sensor de potencia también se detectan un calentador que no consume nada y un relé atascado en encendido.",
@@ -288,13 +289,31 @@
               "relay_temperature_sensor": "La temperatura dentro del relé o del interruptor inteligente, no la del agua.",
               "resume_temperature": "Al menos 2 °C por debajo de la temperatura de pausa, para que la resistencia no se encienda y apague con cada lectura."
             }
+          },
+          "circuit_limit": {
+            "name": "Mantener el circuito bajo su límite",
+            "description": "Para un sensor de la corriente del circuito o la fase del calentador. Cuando esa corriente, contando la resistencia, llegaría al margen del límite, la resistencia se apaga, incluso a mitad de un calentamiento, hasta que vuelva a haber sitio para ella. Calentar tarda más; el inicio se adelanta a medida que el calentador lo aprende.",
+            "data": {
+              "enabled": "Pausar cuando el circuito está cerca de su límite",
+              "current_sensor": "Corriente del circuito",
+              "limit_amps": "Límite del circuito",
+              "margin_amps": "Margen"
+            },
+            "data_description": {
+              "enabled": "Desactivado por defecto. Necesita un sensor de corriente, como una fase de un medidor de energía.",
+              "current_sensor": "La corriente del circuito o la fase del calentador, en amperios, con el calentador incluido.",
+              "margin_amps": "Se deja libre bajo el límite. La resistencia solo vuelve a encenderse con 1 A más que esto, al menos un minuto después de que el circuito estuviera lleno."
+            }
           }
         }
       }
     },
     "error": {
       "cooldown_needs_sensor": "Para dejar enfriar el relé hace falta el sensor de temperatura del propio relé.",
-      "cooldown_band": "La temperatura de reanudación debe quedar al menos 2 °C por debajo de la de pausa."
+      "cooldown_band": "La temperatura de reanudación debe quedar al menos 2 °C por debajo de la de pausa.",
+      "circuit_needs_sensor": "Mantener el circuito bajo su límite necesita un sensor de corriente.",
+      "circuit_needs_element": "Mantener el circuito bajo su límite necesita la potencia del calentador: un sensor de potencia o los vatios de la resistencia.",
+      "circuit_margin": "El margen debe ser menor que el límite."
     }
   },
   "exceptions": {

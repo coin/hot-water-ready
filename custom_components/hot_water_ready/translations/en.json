@@ -242,11 +242,12 @@
           "middle_temperature_sensor": "Second probe, lower down (optional)",
           "top_probe_height": "Height of the main probe (optional)",
           "middle_probe_height": "Height of the second probe (optional)",
-          "relay_cooldown": "Rest a hot relay"
+          "relay_cooldown": "Rest a hot relay",
+          "circuit_limit": "Keep the circuit under its limit"
         },
         "data_description": {
           "keep_heating_gap_minutes": "Ready times this close share one window and the heater keeps heating through, instead of letting the water cool in between.",
-          "keep_hot_minutes": "Counted from the \"hot water ready\" message; meanwhile the water is kept between the target minus and plus the margin. 0: stop at the message. Holding the card's button picks another time for that request, up to 120 minutes.",
+          "keep_hot_minutes": "Counted from the \"hot water ready\" message; meanwhile the water is kept between the target minus and plus the margin. 0: stop at the message. Holding the card's button picks another time for that request, up to 300 minutes.",
           "cancel_people": "Besides the administrators. Whoever asked may always cancel their own request.",
           "rich_notifications": "On phones with the Home Assistant app, \"Hot water ready\" replaces \"heating\" instead of arriving as a second message.",
           "power_sensor": "With a power sensor, a heater that draws nothing and a relay stuck on are noticed too.",
@@ -288,13 +289,31 @@
               "relay_temperature_sensor": "The temperature inside the relay or smart switch, not the water's.",
               "resume_temperature": "At least 2 °C below the pause temperature, so the heater does not switch on and off on every reading."
             }
+          },
+          "circuit_limit": {
+            "name": "Keep the circuit under its limit",
+            "description": "For a sensor of the current on the heater's circuit or phase. When that current, the element included, would come within the margin of the limit, the heater is switched off, even in the middle of heating, until there is room for it again. Heating takes longer; the start comes earlier as the heater learns it.",
+            "data": {
+              "enabled": "Pause when the circuit is near its limit",
+              "current_sensor": "Current on the circuit",
+              "limit_amps": "Circuit limit",
+              "margin_amps": "Margin"
+            },
+            "data_description": {
+              "enabled": "Off by default. Needs a current sensor, such as one phase of an energy meter.",
+              "current_sensor": "The current on the circuit or phase the heater is on, in amperes, the heater included.",
+              "margin_amps": "Kept free below the limit. The heater comes back on only with 1 A more than this, at least a minute after the circuit was last too full."
+            }
           }
         }
       }
     },
     "error": {
       "cooldown_needs_sensor": "Resting the relay needs the relay's own temperature sensor.",
-      "cooldown_band": "The resume temperature must be at least 2 °C below the pause temperature."
+      "cooldown_band": "The resume temperature must be at least 2 °C below the pause temperature.",
+      "circuit_needs_sensor": "Keeping the circuit under its limit needs a current sensor.",
+      "circuit_needs_element": "Keeping the circuit under its limit needs the heater's power: a power sensor or the element's watts.",
+      "circuit_margin": "The margin must be smaller than the limit."
     }
   },
   "exceptions": {

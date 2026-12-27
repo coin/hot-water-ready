@@ -47,6 +47,7 @@ export const sv: Record<TextKey, string> = {
   "element.on": "Beredaren på",
   "element.off": "Beredaren av",
   "element.resting": "Elementet pausat medan reläet svalnar",
+  "element.circuit": "Elementet pausat: gruppen är nära sin gräns",
   "cooldown.title": "Låt ett varmt relä svalna",
   "cooldown.enable": "Låt reläet svalna när det blir varmt",
   "cooldown.hint": "Över paustemperaturen stannar uppvärmningen tills reläet har svalnat till återupptagningstemperaturen. Uppvärmningen tar längre tid.",

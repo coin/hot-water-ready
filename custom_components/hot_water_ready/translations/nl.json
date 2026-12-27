@@ -242,11 +242,12 @@
           "middle_temperature_sensor": "Tweede voeler, lager (optioneel)",
           "top_probe_height": "Hoogte van de hoofdvoeler (optioneel)",
           "middle_probe_height": "Hoogte van de tweede voeler (optioneel)",
-          "relay_cooldown": "Een heet relais laten afkoelen"
+          "relay_cooldown": "Een heet relais laten afkoelen",
+          "circuit_limit": "De groep onder zijn limiet houden"
         },
         "data_description": {
           "keep_heating_gap_minutes": "Klaartijden die zo dicht bij elkaar liggen delen één venster en de boiler blijft doorverwarmen, in plaats van het water ertussen te laten afkoelen.",
-          "keep_hot_minutes": "Geteld vanaf het bericht ‘warm water klaar’; intussen blijft het water tussen het doel min en plus de marge. 0: stoppen bij het bericht. De knop op de kaart ingedrukt houden kiest een andere tijd voor dat verzoek, tot 120 minuten.",
+          "keep_hot_minutes": "Geteld vanaf het bericht ‘warm water klaar’; intussen blijft het water tussen het doel min en plus de marge. 0: stoppen bij het bericht. De knop op de kaart ingedrukt houden kiest een andere tijd voor dat verzoek, tot 300 minuten.",
           "cancel_people": "Naast de beheerders. Wie het vroeg, kan het eigen verzoek altijd annuleren.",
           "rich_notifications": "Op telefoons met de Home Assistant-app vervangt ‘Warm water klaar’ het bericht ‘verwarmen’, in plaats van als tweede bericht te komen.",
           "power_sensor": "Met een vermogenssensor valt ook een boiler op die niets verbruikt, en een relais dat blijft hangen.",
@@ -288,13 +289,31 @@
               "relay_temperature_sensor": "De temperatuur in het relais of de slimme schakelaar, niet die van het water.",
               "resume_temperature": "Minstens 2 °C onder de pauzetemperatuur, zodat het element niet bij elke meting schakelt."
             }
+          },
+          "circuit_limit": {
+            "name": "De groep onder zijn limiet houden",
+            "description": "Voor een sensor van de stroom op de groep of fase van de boiler. Als die stroom, met het element meegeteld, binnen de marge van de limiet zou komen, wordt het element uitgeschakeld, ook midden in het opwarmen, tot er weer ruimte voor is. Opwarmen duurt langer; de start komt eerder naarmate de boiler het leert.",
+            "data": {
+              "enabled": "Pauzeren als de groep dicht bij zijn limiet zit",
+              "current_sensor": "Stroom op de groep",
+              "limit_amps": "Limiet van de groep",
+              "margin_amps": "Marge"
+            },
+            "data_description": {
+              "enabled": "Standaard uit. Heeft een stroomsensor nodig, zoals één fase van een energiemeter.",
+              "current_sensor": "De stroom op de groep of fase van de boiler, in ampère, de boiler inbegrepen.",
+              "margin_amps": "Blijft vrij onder de limiet. Het element gaat pas weer aan met 1 A meer dan dit, minstens een minuut nadat de groep vol was."
+            }
           }
         }
       }
     },
     "error": {
       "cooldown_needs_sensor": "Om het relais te laten afkoelen is de temperatuursensor van het relais nodig.",
-      "cooldown_band": "De hervattemperatuur moet minstens 2 °C onder de pauzetemperatuur liggen."
+      "cooldown_band": "De hervattemperatuur moet minstens 2 °C onder de pauzetemperatuur liggen.",
+      "circuit_needs_sensor": "De groep onder zijn limiet houden heeft een stroomsensor nodig.",
+      "circuit_needs_element": "De groep onder zijn limiet houden heeft het vermogen van de boiler nodig: een vermogenssensor of de watt van het element.",
+      "circuit_margin": "De marge moet kleiner zijn dan de limiet."
     }
   },
   "exceptions": {

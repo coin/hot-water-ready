@@ -48,6 +48,12 @@ CONF_COOLDOWN_ENABLED: Final = "enabled"
 CONF_RELAY_TEMPERATURE_SENSOR: Final = "relay_temperature_sensor"  # the relay's own temperature
 CONF_PAUSE_TEMPERATURE: Final = "pause_temperature"
 CONF_RESUME_TEMPERATURE: Final = "resume_temperature"
+# Keeping the circuit below its limit (decision 19): a collapsed section, off unless chosen
+CONF_CIRCUIT_LIMIT: Final = "circuit_limit"
+CONF_CIRCUIT_ENABLED: Final = "enabled"
+CONF_CURRENT_SENSOR: Final = "current_sensor"  # the circuit's or phase's current, in A
+CONF_LIMIT_AMPS: Final = "limit_amps"
+CONF_MARGIN_AMPS: Final = "margin_amps"
 DEFAULT_MAX_TEMPERATURE: Final = MAX_TEMPERATURE
 
 # Temperature band (number entities, kept in storage)

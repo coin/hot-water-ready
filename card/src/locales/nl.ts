@@ -47,6 +47,7 @@ export const nl: Record<TextKey, string> = {
   "element.on": "Element aan",
   "element.off": "Element uit",
   "element.resting": "Element gepauzeerd terwijl het relais afkoelt",
+  "element.circuit": "Element gepauzeerd: de groep zit dicht bij zijn limiet",
   "cooldown.title": "Een heet relais laten afkoelen",
   "cooldown.enable": "Relais laten afkoelen als het heet wordt",
   "cooldown.hint": "Boven de pauzetemperatuur stopt het opwarmen tot het relais weer op de hervattemperatuur is. Opwarmen duurt langer.",

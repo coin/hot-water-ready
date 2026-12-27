@@ -242,11 +242,12 @@
           "middle_temperature_sensor": "Druhé čidlo, níže (volitelné)",
           "top_probe_height": "Výška hlavního čidla (volitelné)",
           "middle_probe_height": "Výška druhého čidla (volitelné)",
-          "relay_cooldown": "Nechat horké relé vychladnout"
+          "relay_cooldown": "Nechat horké relé vychladnout",
+          "circuit_limit": "Držet obvod pod jeho limitem"
         },
         "data_description": {
           "keep_heating_gap_minutes": "Časy připravenosti takto blízko sebe sdílejí jedno okno a ohřívač topí bez přestávky, místo aby voda mezi nimi vychladla.",
-          "keep_hot_minutes": "Počítá se od zprávy „teplá voda připravená“; mezitím se voda drží mezi cílovou teplotou mínus a plus rezerva. 0: konec při zprávě. Podržením tlačítka na kartě zvolíte pro tento požadavek jinou dobu, až 120 minut.",
+          "keep_hot_minutes": "Počítá se od zprávy „teplá voda připravená“; mezitím se voda drží mezi cílovou teplotou mínus a plus rezerva. 0: konec při zprávě. Podržením tlačítka na kartě zvolíte pro tento požadavek jinou dobu, až 300 minut.",
           "cancel_people": "Kromě správců. Kdo o ohřev požádal, může svůj požadavek vždy zrušit.",
           "rich_notifications": "Na telefonech s aplikací Home Assistant nahradí „Teplá voda připravená“ zprávu „ohřívá se“, místo aby přišla jako druhá zpráva.",
           "power_sensor": "Se senzorem příkonu se pozná i ohřívač, který nic neodebírá, a relé zaseknuté v sepnuté poloze.",
@@ -288,13 +289,31 @@
               "relay_temperature_sensor": "Teplota uvnitř relé nebo chytrého spínače, ne teplota vody.",
               "resume_temperature": "Alespoň o 2 °C pod teplotou pauzy, aby se těleso nespínalo při každém měření."
             }
+          },
+          "circuit_limit": {
+            "name": "Držet obvod pod jeho limitem",
+            "description": "Pro senzor proudu v obvodu nebo na fázi ohřívače. Když by tento proud, včetně topného tělesa, zasáhl do rezervy pod limitem, těleso se vypne, i uprostřed ohřevu, dokud na něj nebude znovu místo. Ohřev trvá déle; začátek se posune dříve, jak se to ohřívač naučí.",
+            "data": {
+              "enabled": "Pozastavit, když je obvod blízko limitu",
+              "current_sensor": "Proud v obvodu",
+              "limit_amps": "Limit obvodu",
+              "margin_amps": "Rezerva"
+            },
+            "data_description": {
+              "enabled": "Ve výchozím stavu vypnuto. Potřebuje senzor proudu, například jednu fázi elektroměru.",
+              "current_sensor": "Proud v obvodu nebo na fázi ohřívače, v ampérech, včetně ohřívače.",
+              "margin_amps": "Zůstává volná pod limitem. Těleso se znovu zapne až s 1 A navíc, nejdříve minutu poté, co byl obvod naposledy plný."
+            }
           }
         }
       }
     },
     "error": {
       "cooldown_needs_sensor": "K chlazení relé je potřeba čidlo teploty relé.",
-      "cooldown_band": "Teplota obnovení musí být alespoň o 2 °C nižší než teplota pauzy."
+      "cooldown_band": "Teplota obnovení musí být alespoň o 2 °C nižší než teplota pauzy.",
+      "circuit_needs_sensor": "Držení obvodu pod limitem potřebuje senzor proudu.",
+      "circuit_needs_element": "Držení obvodu pod limitem potřebuje výkon ohřívače: senzor výkonu nebo watty tělesa.",
+      "circuit_margin": "Rezerva musí být menší než limit."
     }
   },
   "exceptions": {

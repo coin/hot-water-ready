@@ -126,13 +126,13 @@ def test_someone_asking_inside_the_time_starts_it_again() -> None:
     assert cylinder.controller.state.heat_now is None
 
 
-def test_the_time_is_capped_at_two_hours() -> None:
+def test_the_time_is_capped_at_five_hours() -> None:
     cylinder = _cylinder(42.0)
     cylinder.heat_now("tiago", keep_minutes=500)
 
     heat_now = cylinder.controller.state.heat_now
     assert heat_now is not None
-    assert heat_now.keep_until == NOON + timedelta(minutes=120)
+    assert heat_now.keep_until == NOON + timedelta(minutes=300)
 
 
 def test_a_long_heat_and_a_long_time_are_not_cut_by_the_time_limit() -> None:

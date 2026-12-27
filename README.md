@@ -196,7 +196,7 @@ control is off.
 **Keeping it hot**: after the message the heater keeps the water hot for 5 minutes (an option),
 heating again if it drops to the target minus the margin, then switches off without another
 message. The card shows *Keeping hot until 18:25*. Hold *Heat now* for half a second, or press
-⋯ next to it, to pick 5, 15 or 30 minutes, 1 or 2 hours for that request. Each person's time
+⋯ next to it, to pick 5, 15 or 30 minutes, 1, 2 or 5 hours for that request. Each person's time
 starts at their own message, and they leave the request when it is up; heating stops when the
 last one leaves. The `heat_now` action takes `keep_minutes` for the same.
 
@@ -256,6 +256,28 @@ that stops reporting its temperature never holds the water back.
 
 This lowers the relay's average heat. Taking the element's current off the relay altogether, with
 a contactor, is the fix without that compromise.
+
+## Keeping the circuit under its limit
+
+A water heater is one of the largest loads in a house. If a sensor reports the current on the
+circuit or phase it shares with the rest of the house (one phase of an energy meter, say), the
+heater can stand aside before the breaker trips: in the options, open
+**Keep the circuit under its limit**, switch it on, pick the current sensor, and set the limit
+(the breaker's amperes) and a margin to keep free (default 2 A).
+
+When the current, the element included, would come above the limit minus the margin, the heater
+switches the element off, even in the middle of heating, or does not switch it on. While the
+element is off its own current is added to the reading, so switching it off does not look like
+room for it: it comes back only when there is room for the whole element, with 1 A to spare, and
+at least a minute after the circuit was last too full. It needs the element's power, from the
+power sensor or the element's watts.
+
+It is off by default. Heating takes longer while it waits; the time it learns to start includes
+the pauses. The status stays *heating* and the card says the heater is paused because the circuit
+is near its limit. A current sensor that stops reporting never holds the water back.
+
+This keeps the breaker from tripping. It does not replace the breaker, which is what protects the
+wiring.
 
 ## Entities
 

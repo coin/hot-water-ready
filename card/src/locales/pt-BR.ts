@@ -47,6 +47,7 @@ export const ptBR: Record<TextKey, string> = {
   "element.on": "Resistência ligada",
   "element.off": "Resistência desligada",
   "element.resting": "Resistência em pausa enquanto o relé esfria",
+  "element.circuit": "Resistência em pausa: o circuito está perto do limite",
   "cooldown.title": "Deixar o relé esfriar",
   "cooldown.enable": "Deixar o relé esfriar quando esquentar",
   "cooldown.hint": "Acima da temperatura de pausa a resistência para até o relé voltar à temperatura de retomada. O aquecimento demora mais.",

@@ -591,15 +591,15 @@ describe("heat now to an admin's own temperature (decision 16)", () => {
 });
 
 describe("keepHotChoices", () => {
-  it("offers 5 min to 2 h with the heater's time picked", () => {
+  it("offers 5 min to 5 h with the heater's time picked", () => {
     const choices = keepHotChoices(cold, "pt");
-    expect(choices.map((c) => c.label)).toEqual(["5 min", "15 min", "30 min", "1 h", "2 h"]);
+    expect(choices.map((c) => c.label)).toEqual(["5 min", "15 min", "30 min", "1 h", "2 h", "5 h"]);
     expect(choices.filter((c) => c.isDefault).map((c) => c.minutes)).toEqual([5]);
   });
 
   it("adds the heater's time when it is not one of them", () => {
     const choices = keepHotChoices({ ...cold, keep_hot_minutes: 10 }, "en");
-    expect(choices.map((c) => c.minutes)).toEqual([5, 10, 15, 30, 60, 120]);
+    expect(choices.map((c) => c.minutes)).toEqual([5, 10, 15, 30, 60, 120, 300]);
     expect(choices.find((c) => c.isDefault)?.label).toBe("10 min");
   });
 

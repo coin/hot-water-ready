@@ -242,11 +242,12 @@
           "middle_temperature_sensor": "Anden føler, længere nede (valgfri)",
           "top_probe_height": "Hovedfølerens højde (valgfri)",
           "middle_probe_height": "Den anden følers højde (valgfri)",
-          "relay_cooldown": "Lad et varmt relæ køle af"
+          "relay_cooldown": "Lad et varmt relæ køle af",
+          "circuit_limit": "Hold kredsen under sin grænse"
         },
         "data_description": {
           "keep_heating_gap_minutes": "Klartider, der ligger så tæt, deler ét vindue, og vandvarmeren bliver ved med at varme i stedet for at lade vandet køle af ind imellem.",
-          "keep_hot_minutes": "Regnes fra beskeden »varmt vand klar«; imens holdes vandet mellem målet minus og plus margenen. 0: stop ved beskeden. Hold kortets knap nede for at vælge en anden tid til den anmodning, op til 120 minutter.",
+          "keep_hot_minutes": "Regnes fra beskeden »varmt vand klar«; imens holdes vandet mellem målet minus og plus margenen. 0: stop ved beskeden. Hold kortets knap nede for at vælge en anden tid til den anmodning, op til 300 minutter.",
           "cancel_people": "Ud over administratorerne. Den, der bad om det, kan altid annullere sin egen anmodning.",
           "rich_notifications": "På telefoner med Home Assistant-appen erstatter »Varmt vand klar« beskeden »varmer« i stedet for at komme som en ny besked.",
           "power_sensor": "Med en effektsensor opdages også en vandvarmer, der ikke bruger strøm, og et relæ, der hænger i tændt stilling.",
@@ -288,13 +289,31 @@
               "relay_temperature_sensor": "Temperaturen inde i relæet eller den smarte kontakt, ikke vandets.",
               "resume_temperature": "Mindst 2 °C under pausetemperaturen, så elementet ikke tænder og slukker ved hver måling."
             }
+          },
+          "circuit_limit": {
+            "name": "Hold kredsen under sin grænse",
+            "description": "Til en sensor for strømmen på vandvarmerens kreds eller fase. Når den strøm, elementet medregnet, ville komme inden for margenen af grænsen, slukkes elementet, også midt i en opvarmning, indtil der igen er plads til det. Opvarmning tager længere tid; starten rykker frem, efterhånden som vandvarmeren lærer det.",
+            "data": {
+              "enabled": "Sæt på pause, når kredsen er tæt på sin grænse",
+              "current_sensor": "Strøm på kredsen",
+              "limit_amps": "Kredsens grænse",
+              "margin_amps": "Margen"
+            },
+            "data_description": {
+              "enabled": "Slået fra som standard. Kræver en strømsensor, fx én fase af en energimåler.",
+              "current_sensor": "Strømmen på vandvarmerens kreds eller fase, i ampere, vandvarmeren medregnet.",
+              "margin_amps": "Holdes fri under grænsen. Elementet tænder først igen med 1 A mere end dette, mindst et minut efter kredsen sidst var fuld."
+            }
           }
         }
       }
     },
     "error": {
       "cooldown_needs_sensor": "For at lade relæet køle af kræves relæets temperatursensor.",
-      "cooldown_band": "Genoptagelsestemperaturen skal være mindst 2 °C under pausetemperaturen."
+      "cooldown_band": "Genoptagelsestemperaturen skal være mindst 2 °C under pausetemperaturen.",
+      "circuit_needs_sensor": "At holde kredsen under sin grænse kræver en strømsensor.",
+      "circuit_needs_element": "At holde kredsen under sin grænse kræver vandvarmerens effekt: en effektsensor eller elementets watt.",
+      "circuit_margin": "Margenen skal være mindre end grænsen."
     }
   },
   "exceptions": {

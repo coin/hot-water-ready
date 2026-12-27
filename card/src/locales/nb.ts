@@ -47,6 +47,7 @@ export const nb: Record<TextKey, string> = {
   "element.on": "Berederen på",
   "element.off": "Berederen av",
   "element.resting": "Elementet er satt på pause mens reléet kjøles ned",
+  "element.circuit": "Elementet er satt på pause: kursen er nær grensen sin",
   "cooldown.title": "La et varmt relé kjøle seg ned",
   "cooldown.enable": "La reléet kjøle seg ned når det blir varmt",
   "cooldown.hint": "Over pausetemperaturen stopper oppvarmingen til reléet har kjølt seg ned til gjenopptakstemperaturen. Oppvarmingen tar lengre tid.",

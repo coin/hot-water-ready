@@ -47,6 +47,7 @@ export const pl: Record<TextKey, string> = {
   "element.on": "Grzałka włączona",
   "element.off": "Grzałka wyłączona",
   "element.resting": "Grzałka wstrzymana, aż przekaźnik ostygnie",
+  "element.circuit": "Grzałka wstrzymana: obwód jest blisko swojego limitu",
   "cooldown.title": "Chłodzenie gorącego przekaźnika",
   "cooldown.enable": "Pozwól przekaźnikowi ostygnąć, gdy się nagrzeje",
   "cooldown.hint": "Powyżej temperatury pauzy grzanie zatrzymuje się, aż przekaźnik ostygnie do temperatury wznowienia. Grzanie trwa dłużej.",

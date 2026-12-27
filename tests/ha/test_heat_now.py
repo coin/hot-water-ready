@@ -441,7 +441,7 @@ async def test_the_card_cannot_ask_for_more_than_two_hours(
         {
             "type": "hot_water_ready/heat_now/start",
             "entry_id": heater.entry_id,
-            "keep_minutes": 121,
+            "keep_minutes": 301,
         },
         maria_user,
     )

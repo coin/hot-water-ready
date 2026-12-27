@@ -47,6 +47,7 @@ export const cs: Record<TextKey, string> = {
   "element.on": "Ohřívač zapnutý",
   "element.off": "Ohřívač vypnutý",
   "element.resting": "Ohřev pozastaven, dokud relé nevychladne",
+  "element.circuit": "Ohřev pozastaven: obvod je blízko svého limitu",
   "cooldown.title": "Nechat horké relé vychladnout",
   "cooldown.enable": "Nechat relé vychladnout, když se zahřeje",
   "cooldown.hint": "Nad teplotou pauzy se ohřev zastaví, dokud relé nevychladne na teplotu obnovení. Ohřev trvá déle.",

@@ -47,6 +47,7 @@ export const de: Record<TextKey, string> = {
   "element.on": "Heizstab an",
   "element.off": "Heizstab aus",
   "element.resting": "Heizung pausiert, während das Relais abkühlt",
+  "element.circuit": "Heizung pausiert: der Stromkreis ist nahe an seiner Grenze",
   "cooldown.title": "Heißes Relais abkühlen lassen",
   "cooldown.enable": "Relais bei Hitze abkühlen lassen",
   "cooldown.hint": "Ab der Pausentemperatur stoppt die Heizung, bis das Relais wieder auf die Fortsetzungstemperatur abgekühlt ist. Das Aufheizen dauert länger.",

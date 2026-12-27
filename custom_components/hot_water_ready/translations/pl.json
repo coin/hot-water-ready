@@ -242,11 +242,12 @@
           "middle_temperature_sensor": "Druga sonda, niżej (opcjonalnie)",
           "top_probe_height": "Wysokość głównej sondy (opcjonalnie)",
           "middle_probe_height": "Wysokość drugiej sondy (opcjonalnie)",
-          "relay_cooldown": "Chłodzenie gorącego przekaźnika"
+          "relay_cooldown": "Chłodzenie gorącego przekaźnika",
+          "circuit_limit": "Utrzymuj obwód poniżej limitu"
         },
         "data_description": {
           "keep_heating_gap_minutes": "Godziny gotowości tak blisko siebie mają wspólne okno i podgrzewacz grzeje bez przerwy, zamiast pozwolić wodzie ostygnąć pomiędzy nimi.",
-          "keep_hot_minutes": "Liczone od wiadomości „ciepła woda gotowa”; w tym czasie woda jest utrzymywana między temperaturą docelową minus i plus margines. 0: koniec przy wiadomości. Przytrzymanie przycisku na karcie pozwala wybrać inny czas dla tego żądania, do 120 minut.",
+          "keep_hot_minutes": "Liczone od wiadomości „ciepła woda gotowa”; w tym czasie woda jest utrzymywana między temperaturą docelową minus i plus margines. 0: koniec przy wiadomości. Przytrzymanie przycisku na karcie pozwala wybrać inny czas dla tego żądania, do 300 minut.",
           "cancel_people": "Oprócz administratorów. Osoba, która poprosiła, zawsze może anulować własne żądanie.",
           "rich_notifications": "Na telefonach z aplikacją Home Assistant „Ciepła woda gotowa” zastępuje „grzanie”, zamiast przychodzić jako druga wiadomość.",
           "power_sensor": "Z czujnikiem mocy wykrywany jest też podgrzewacz, który nie pobiera prądu, i zablokowany włączony przekaźnik.",
@@ -288,13 +289,31 @@
               "relay_temperature_sensor": "Temperatura wewnątrz przekaźnika lub inteligentnego włącznika, nie wody.",
               "resume_temperature": "Co najmniej 2 °C poniżej temperatury pauzy, aby grzałka nie przełączała się przy każdym odczycie."
             }
+          },
+          "circuit_limit": {
+            "name": "Utrzymuj obwód poniżej limitu",
+            "description": "Dla czujnika prądu w obwodzie lub na fazie podgrzewacza. Gdy ten prąd, licząc grzałkę, wszedłby w zapas przed limitem, grzałka jest wyłączana, nawet w trakcie grzania, aż znów będzie na nią miejsce. Grzanie trwa dłużej; start przesuwa się wcześniej, gdy podgrzewacz się tego nauczy.",
+            "data": {
+              "enabled": "Wstrzymaj, gdy obwód jest blisko limitu",
+              "current_sensor": "Prąd w obwodzie",
+              "limit_amps": "Limit obwodu",
+              "margin_amps": "Zapas"
+            },
+            "data_description": {
+              "enabled": "Domyślnie wyłączone. Wymaga czujnika prądu, np. jednej fazy licznika energii.",
+              "current_sensor": "Prąd w obwodzie lub na fazie podgrzewacza, w amperach, z podgrzewaczem.",
+              "margin_amps": "Pozostaje wolny poniżej limitu. Grzałka włącza się ponownie dopiero przy 1 A więcej, co najmniej minutę po tym, jak obwód był pełny."
+            }
           }
         }
       }
     },
     "error": {
       "cooldown_needs_sensor": "Do chłodzenia przekaźnika potrzebny jest czujnik temperatury przekaźnika.",
-      "cooldown_band": "Temperatura wznowienia musi być co najmniej 2 °C niższa od temperatury pauzy."
+      "cooldown_band": "Temperatura wznowienia musi być co najmniej 2 °C niższa od temperatury pauzy.",
+      "circuit_needs_sensor": "Utrzymanie obwodu poniżej limitu wymaga czujnika prądu.",
+      "circuit_needs_element": "Utrzymanie obwodu poniżej limitu wymaga mocy podgrzewacza: czujnika mocy lub watów grzałki.",
+      "circuit_margin": "Zapas musi być mniejszy niż limit."
     }
   },
   "exceptions": {

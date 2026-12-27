@@ -242,11 +242,12 @@
           "middle_temperature_sensor": "Deuxième sonde, plus bas (facultatif)",
           "top_probe_height": "Hauteur de la sonde principale (facultatif)",
           "middle_probe_height": "Hauteur de la deuxième sonde (facultatif)",
-          "relay_cooldown": "Laisser refroidir un relais chaud"
+          "relay_cooldown": "Laisser refroidir un relais chaud",
+          "circuit_limit": "Garder le circuit sous sa limite"
         },
         "data_description": {
           "keep_heating_gap_minutes": "Les horaires aussi proches partagent une seule plage et le chauffe-eau continue de chauffer, au lieu de laisser l'eau refroidir entre les deux.",
-          "keep_hot_minutes": "Compté à partir du message « eau chaude prête » ; pendant ce temps l'eau est maintenue entre la cible moins et plus la marge. 0 : arrêt au message. Un appui long sur le bouton de la carte choisit une autre durée pour cette demande, jusqu'à 120 minutes.",
+          "keep_hot_minutes": "Compté à partir du message « eau chaude prête » ; pendant ce temps l'eau est maintenue entre la cible moins et plus la marge. 0 : arrêt au message. Un appui long sur le bouton de la carte choisit une autre durée pour cette demande, jusqu'à 300 minutes.",
           "cancel_people": "En plus des administrateurs. La personne qui a demandé peut toujours annuler sa propre demande.",
           "rich_notifications": "Sur les téléphones avec l'application Home Assistant, « Eau chaude prête » remplace « en chauffe » au lieu d'arriver comme un second message.",
           "power_sensor": "Avec un capteur de puissance, un chauffe-eau qui ne consomme rien et un relais bloqué en marche sont aussi détectés.",
@@ -288,13 +289,31 @@
               "relay_temperature_sensor": "La température à l'intérieur du relais ou de l'interrupteur connecté, pas celle de l'eau.",
               "resume_temperature": "Au moins 2 °C sous la température de pause, pour que la résistance ne s'allume et ne s'éteigne pas à chaque mesure."
             }
+          },
+          "circuit_limit": {
+            "name": "Garder le circuit sous sa limite",
+            "description": "Pour un capteur du courant sur le circuit ou la phase du chauffe-eau. Quand ce courant, résistance comprise, atteindrait la marge de la limite, la résistance est coupée, même en pleine chauffe, jusqu'à ce qu'il y ait de nouveau de la place pour elle. La chauffe prend plus de temps ; le départ avance à mesure que le chauffe-eau l'apprend.",
+            "data": {
+              "enabled": "Mettre en pause quand le circuit approche sa limite",
+              "current_sensor": "Courant du circuit",
+              "limit_amps": "Limite du circuit",
+              "margin_amps": "Marge"
+            },
+            "data_description": {
+              "enabled": "Désactivé par défaut. Nécessite un capteur de courant, par exemple une phase d'un compteur d'énergie.",
+              "current_sensor": "Le courant du circuit ou de la phase du chauffe-eau, en ampères, chauffe-eau compris.",
+              "margin_amps": "Laissée libre sous la limite. La résistance ne repart qu'avec 1 A de plus que cela, au moins une minute après que le circuit a été plein."
+            }
           }
         }
       }
     },
     "error": {
       "cooldown_needs_sensor": "Pour laisser refroidir le relais, il faut le capteur de température du relais.",
-      "cooldown_band": "La température de reprise doit être au moins 2 °C sous la température de pause."
+      "cooldown_band": "La température de reprise doit être au moins 2 °C sous la température de pause.",
+      "circuit_needs_sensor": "Garder le circuit sous sa limite nécessite un capteur de courant.",
+      "circuit_needs_element": "Garder le circuit sous sa limite nécessite la puissance du chauffe-eau : un capteur de puissance ou les watts de la résistance.",
+      "circuit_margin": "La marge doit être inférieure à la limite."
     }
   },
   "exceptions": {

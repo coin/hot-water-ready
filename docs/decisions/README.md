@@ -13,6 +13,7 @@ the spec itself, so they are not published separately.
 | [16](0016-heat-now-own-temperature.md) | Heat now to an admin's own temperature; each person keeps their own time | 0.1.15, 0.1.16 |
 | [17](0017-compact-card.md) | A compact, read-only card for a shared dashboard | 0.1.17 |
 | [18](0018-relay-cooldown.md) | Resting a hot relay: switch off and on to let it cool | 0.1.18, 0.1.19 |
+| [19](0019-circuit-limit.md) | Keeping the circuit under its limit; heat now kept up to 5 h | 0.1.20 |
 
 A new decision gets the next number, a file `NNNN-short-name.md` with the sections below, a row
 here, and the change in the spec in the same commit.

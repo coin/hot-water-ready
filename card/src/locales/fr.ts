@@ -47,6 +47,7 @@ export const fr: Record<TextKey, string> = {
   "element.on": "Résistance allumée",
   "element.off": "Résistance éteinte",
   "element.resting": "Chauffe en pause pendant que le relais refroidit",
+  "element.circuit": "Chauffe en pause : le circuit est proche de sa limite",
   "cooldown.title": "Laisser refroidir un relais chaud",
   "cooldown.enable": "Laisser refroidir le relais quand il chauffe",
   "cooldown.hint": "Au-delà de la température de pause, la chauffe s'arrête jusqu'à ce que le relais redescende à la température de reprise. La chauffe dure plus longtemps.",

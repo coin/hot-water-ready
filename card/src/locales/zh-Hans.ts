@@ -47,6 +47,7 @@ export const zhHans: Record<TextKey, string> = {
   "element.on": "加热管已开启",
   "element.off": "加热管已关闭",
   "element.resting": "继电器降温中，加热已暂停",
+  "element.circuit": "电路接近上限，加热已暂停",
   "cooldown.title": "让发热的继电器降温",
   "cooldown.enable": "继电器发热时让其降温",
   "cooldown.hint": "超过暂停温度后停止加热，直到继电器降到恢复温度。加热时间会变长。",
