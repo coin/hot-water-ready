@@ -1738,14 +1738,16 @@ var Y=globalThis,J=Y.ShadowRoot&&(Y.ShadyCSS===void 0||Y.ShadyCSS.nativeShadow)&
       gap: 10px;
     }
     .keep-chips {
+      /* One line from a 336 px wide phone up (the sheet keeps 20 px each side); wraps below. */
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 4px;
     }
     .keep-chip {
+      flex: 1 1 auto;
       min-height: 44px;
-      min-width: 64px;
-      padding: 0 14px;
+      padding: 0 6px;
+      white-space: nowrap;
       border-radius: 22px;
       border: 1px solid var(--divider-color, #c5cad1);
       background: none;
