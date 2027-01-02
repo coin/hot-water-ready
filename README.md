@@ -268,8 +268,8 @@ heater can stand aside before the breaker trips: in the options, open
 When the current, the element included, would come above the limit minus the margin, the heater
 switches the element off, even in the middle of heating, or does not switch it on. While the
 element is off its own current is added to the reading, so switching it off does not look like
-room for it: it comes back only when there is room for the whole element, with 1 A to spare, and
-at least a minute after the circuit was last too full. It needs the element's power, from the
+room for it: it comes back only when there is room for the whole element under the limit minus
+the margin, and at least a minute after the circuit was last too full. It needs the element's power, from the
 power sensor or the element's watts.
 
 It is off by default. Heating takes longer while it waits; the time it learns to start includes

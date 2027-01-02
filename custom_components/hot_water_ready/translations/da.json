@@ -302,7 +302,7 @@
             "data_description": {
               "enabled": "Slået fra som standard. Kræver en strømsensor, fx én fase af en energimåler.",
               "current_sensor": "Strømmen på vandvarmerens kreds eller fase, i ampere, vandvarmeren medregnet.",
-              "margin_amps": "Holdes fri under grænsen. Elementet tænder først igen med 1 A mere end dette, mindst et minut efter kredsen sidst var fuld."
+              "margin_amps": "Holdes fri under grænsen. Elementet tænder igen, når det igen kan være under grænsen minus dette, mindst et minut efter kredsen sidst var fuld."
             }
           }
         }

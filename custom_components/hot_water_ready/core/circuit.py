@@ -7,7 +7,8 @@ off, even in the middle of heating, and switched on again once there is room for
 
 The element counts whether it is on or off. While it is on the sensor already includes it; while
 it is off its own current is added, so switching it off does not by itself look like room for it,
-and the relay does not chatter. A gap below the limit and a minimum time off do the rest.
+and the relay does not chatter. A minimum time off does the rest: the element comes back once
+it fits under the ceiling again and the circuit has stayed below it for a minute.
 
 Optional twice over: off unless chosen, and only with a current sensor. An unknown current never
 holds the heater back: the water matters more, and a sensor that stops reporting says nothing
@@ -23,7 +24,6 @@ MIN_LIMIT = 5.0
 MAX_LIMIT = 100.0
 MAX_MARGIN = 20.0
 NOMINAL_VOLTS = 230.0  # to turn the element's watts into amperes
-RESUME_GAP = 1.0  # amperes of room needed, beyond the margin, before switching back on
 MIN_OFF = timedelta(minutes=1)  # the least time off after the circuit was last too full
 
 
@@ -93,10 +93,6 @@ class CircuitGuard:
         if with_element > settings.ceiling:
             self.holding = True
             self._full_at = now
-        elif (
-            self.holding
-            and with_element <= settings.ceiling - RESUME_GAP
-            and (self._full_at is None or now - self._full_at >= MIN_OFF)
-        ):
+        elif self.holding and (self._full_at is None or now - self._full_at >= MIN_OFF):
             self.holding = False
         return self.holding

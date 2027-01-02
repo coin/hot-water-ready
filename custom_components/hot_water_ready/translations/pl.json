@@ -302,7 +302,7 @@
             "data_description": {
               "enabled": "Domyślnie wyłączone. Wymaga czujnika prądu, np. jednej fazy licznika energii.",
               "current_sensor": "Prąd w obwodzie lub na fazie podgrzewacza, w amperach, z podgrzewaczem.",
-              "margin_amps": "Pozostaje wolny poniżej limitu. Grzałka włącza się ponownie dopiero przy 1 A więcej, co najmniej minutę po tym, jak obwód był pełny."
+              "margin_amps": "Pozostaje wolny poniżej limitu. Grzałka włącza się ponownie, gdy znów mieści się poniżej limitu minus ten zapas, co najmniej minutę po tym, jak obwód był pełny."
             }
           }
         }

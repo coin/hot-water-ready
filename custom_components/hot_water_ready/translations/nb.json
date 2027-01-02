@@ -302,7 +302,7 @@
             "data_description": {
               "enabled": "Av som standard. Trenger en strømsensor, for eksempel én fase av en energimåler.",
               "current_sensor": "Strømmen på berederens kurs eller fase, i ampere, berederen medregnet.",
-              "margin_amps": "Holdes ledig under grensen. Elementet slås først på igjen med 1 A mer enn dette, minst ett minutt etter at kursen sist var full."
+              "margin_amps": "Holdes ledig under grensen. Elementet slås på igjen når det igjen får plass under grensen minus dette, minst ett minutt etter at kursen sist var full."
             }
           }
         }

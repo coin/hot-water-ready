@@ -302,7 +302,7 @@
             "data_description": {
               "enabled": "Off by default. Needs a current sensor, such as one phase of an energy meter.",
               "current_sensor": "The current on the circuit or phase the heater is on, in amperes, the heater included.",
-              "margin_amps": "Kept free below the limit. The heater comes back on only with 1 A more than this, at least a minute after the circuit was last too full."
+              "margin_amps": "Kept free below the limit. The heater comes back on once it fits under the limit minus this again, at least a minute after the circuit was last too full."
             }
           }
         }

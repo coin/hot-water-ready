@@ -225,8 +225,8 @@ Optional, and only with a current sensor on the heater's circuit or phase
 measured while on, else the element's watts, over 230 V. With the element on, the reading is
 compared as it is; with it off, the element's current is added. When that is above the limit minus
 the margin, the element is switched off, even in the middle of heating, or not switched on. It
-comes back once the same sum is at least 1 A further below, and at least a minute after the
-circuit was last too full. An unknown current never holds the heater back. The status stays
+comes back once the same sum is at or below the limit minus the margin again, and at least a
+minute after the circuit was last too full. An unknown current never holds the heater back. The status stays
 "heating", the card says the heater is paused because the circuit is near its limit, and the
 snapshot and diagnostics carry `circuit_paused`. A pause is part of the heating run the rate is
 learned from. Not saved: after a restart the current is read again.

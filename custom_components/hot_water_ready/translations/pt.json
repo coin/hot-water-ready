@@ -302,7 +302,7 @@
             "data_description": {
               "enabled": "Desligado por omissão. Precisa de um sensor de corrente, como uma fase de um contador de energia.",
               "current_sensor": "A corrente no circuito ou na fase onde está o aquecedor, em amperes, com o aquecedor incluído.",
-              "margin_amps": "Fica livre abaixo do limite. A resistência só volta a ligar com 1 A a mais do que isto, pelo menos um minuto depois de o circuito ter estado cheio."
+              "margin_amps": "Fica livre abaixo do limite. A resistência volta a ligar quando voltar a caber abaixo do limite menos isto, pelo menos um minuto depois de o circuito ter estado cheio."
             }
           }
         }

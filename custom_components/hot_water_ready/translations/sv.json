@@ -302,7 +302,7 @@
             "data_description": {
               "enabled": "Av som standard. Behöver en strömsensor, till exempel en fas av en energimätare.",
               "current_sensor": "Strömmen på beredarens grupp eller fas, i ampere, beredaren inräknad.",
-              "margin_amps": "Hålls ledig under gränsen. Elementet slås på igen först med 1 A mer än detta, minst en minut efter att gruppen senast var full."
+              "margin_amps": "Hålls ledig under gränsen. Elementet slås på igen när det åter ryms under gränsen minus detta, minst en minut efter att gruppen senast var full."
             }
           }
         }

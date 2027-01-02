@@ -43,22 +43,34 @@ def test_switching_off_does_not_look_like_room() -> None:
     assert circuit.step(now=later, current=14.0, element=ELEMENT, element_on=False) is True
 
 
-def test_resumes_with_room_beyond_the_margin_after_a_minute() -> None:
+def test_resumes_once_the_element_fits_and_a_minute_has_passed() -> None:
     circuit = guard()
     circuit.step(now=NOON, current=24.0, element=ELEMENT, element_on=True)
-    # 12.5 + 10 = 22.5 fits under 23 but not under 23 - 1: it stays off.
+    # 13.5 + 10 = 23.5 is still over 23: it stays off.
     assert (
         circuit.step(
-            now=NOON + timedelta(minutes=2), current=12.5, element=ELEMENT, element_on=False
+            now=NOON + timedelta(minutes=2), current=13.5, element=ELEMENT, element_on=False
         )
         is True
     )
-    # 11.5 + 10 = 21.5 has the room, but only 30 s after it was last full.
-    circuit.step(now=NOON + timedelta(minutes=3), current=14.0, element=ELEMENT, element_on=False)
-    soon = NOON + timedelta(minutes=3, seconds=30)
-    assert circuit.step(now=soon, current=11.5, element=ELEMENT, element_on=False) is True
-    later = NOON + timedelta(minutes=4)
-    assert circuit.step(now=later, current=11.5, element=ELEMENT, element_on=False) is False
+    # 12.5 + 10 = 22.5 fits, but only 30 s after it was last full.
+    soon = NOON + timedelta(minutes=2, seconds=30)
+    assert circuit.step(now=soon, current=12.5, element=ELEMENT, element_on=False) is True
+    later = NOON + timedelta(minutes=3)
+    assert circuit.step(now=later, current=12.5, element=ELEMENT, element_on=False) is False
+
+
+def test_fitting_under_the_ceiling_is_enough_to_resume() -> None:
+    """A house at 4.4 A and a 12.1 A element make 16.5 A, under a 17 A ceiling.
+
+    Until 0.1.21 the element waited for a further 1 A of room; with the house steady at
+    4.2 to 4.6 A it stayed off for over an hour with the water at 17 degrees.
+    """
+    circuit = CircuitGuard(CircuitSettings(limit=19.0, margin=2.0))
+    element = element_amps(2787.0)
+    circuit.step(now=NOON, current=17.9, element=element, element_on=True)
+    later = NOON + timedelta(minutes=2)
+    assert circuit.step(now=later, current=4.4, element=element, element_on=False) is False
 
 
 def test_an_unknown_current_never_holds_the_heater_back() -> None:

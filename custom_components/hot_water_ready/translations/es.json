@@ -302,7 +302,7 @@
             "data_description": {
               "enabled": "Desactivado por defecto. Necesita un sensor de corriente, como una fase de un medidor de energía.",
               "current_sensor": "La corriente del circuito o la fase del calentador, en amperios, con el calentador incluido.",
-              "margin_amps": "Se deja libre bajo el límite. La resistencia solo vuelve a encenderse con 1 A más que esto, al menos un minuto después de que el circuito estuviera lleno."
+              "margin_amps": "Se deja libre bajo el límite. La resistencia vuelve a encenderse cuando cabe de nuevo bajo el límite menos esto, al menos un minuto después de que el circuito estuviera lleno."
             }
           }
         }

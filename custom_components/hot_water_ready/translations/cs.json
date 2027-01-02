@@ -302,7 +302,7 @@
             "data_description": {
               "enabled": "Ve výchozím stavu vypnuto. Potřebuje senzor proudu, například jednu fázi elektroměru.",
               "current_sensor": "Proud v obvodu nebo na fázi ohřívače, v ampérech, včetně ohřívače.",
-              "margin_amps": "Zůstává volná pod limitem. Těleso se znovu zapne až s 1 A navíc, nejdříve minutu poté, co byl obvod naposledy plný."
+              "margin_amps": "Zůstává volná pod limitem. Těleso se znovu zapne, jakmile se znovu vejde pod limit mínus tuto rezervu, nejdříve minutu poté, co byl obvod naposledy plný."
             }
           }
         }

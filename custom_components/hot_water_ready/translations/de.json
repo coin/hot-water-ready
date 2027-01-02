@@ -302,7 +302,7 @@
             "data_description": {
               "enabled": "Standardmäßig aus. Braucht einen Stromsensor, etwa eine Phase eines Energiezählers.",
               "current_sensor": "Der Strom im Stromkreis oder auf der Phase des Boilers, in Ampere, der Boiler eingeschlossen.",
-              "margin_amps": "Bleibt unter der Grenze frei. Das Heizelement schaltet erst mit 1 A mehr als das wieder ein, frühestens eine Minute nachdem der Stromkreis zuletzt voll war."
+              "margin_amps": "Bleibt unter der Grenze frei. Das Heizelement schaltet wieder ein, sobald es wieder unter die Grenze minus diesen Wert passt, frühestens eine Minute nachdem der Stromkreis zuletzt voll war."
             }
           }
         }

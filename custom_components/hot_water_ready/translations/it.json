@@ -302,7 +302,7 @@
             "data_description": {
               "enabled": "Disattivato di base. Serve un sensore di corrente, come una fase di un contatore di energia.",
               "current_sensor": "La corrente del circuito o della fase dello scaldabagno, in ampere, scaldabagno compreso.",
-              "margin_amps": "Lasciato libero sotto il limite. La resistenza si riaccende solo con 1 A in più di questo, almeno un minuto dopo che il circuito era pieno."
+              "margin_amps": "Lasciato libero sotto il limite. La resistenza si riaccende quando ci sta di nuovo sotto il limite meno questo, almeno un minuto dopo che il circuito era pieno."
             }
           }
         }

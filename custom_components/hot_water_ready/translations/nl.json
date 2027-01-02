@@ -302,7 +302,7 @@
             "data_description": {
               "enabled": "Standaard uit. Heeft een stroomsensor nodig, zoals één fase van een energiemeter.",
               "current_sensor": "De stroom op de groep of fase van de boiler, in ampère, de boiler inbegrepen.",
-              "margin_amps": "Blijft vrij onder de limiet. Het element gaat pas weer aan met 1 A meer dan dit, minstens een minuut nadat de groep vol was."
+              "margin_amps": "Blijft vrij onder de limiet. Het element gaat weer aan zodra het weer onder de limiet min dit past, minstens een minuut nadat de groep vol was."
             }
           }
         }

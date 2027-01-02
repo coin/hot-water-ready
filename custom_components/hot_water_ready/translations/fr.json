@@ -302,7 +302,7 @@
             "data_description": {
               "enabled": "Désactivé par défaut. Nécessite un capteur de courant, par exemple une phase d'un compteur d'énergie.",
               "current_sensor": "Le courant du circuit ou de la phase du chauffe-eau, en ampères, chauffe-eau compris.",
-              "margin_amps": "Laissée libre sous la limite. La résistance ne repart qu'avec 1 A de plus que cela, au moins une minute après que le circuit a été plein."
+              "margin_amps": "Laissée libre sous la limite. La résistance repart dès qu'elle tient de nouveau sous la limite moins cette marge, au moins une minute après que le circuit a été plein."
             }
           }
         }

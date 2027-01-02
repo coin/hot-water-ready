@@ -302,7 +302,7 @@
             "data_description": {
               "enabled": "Desligado por padrão. Precisa de um sensor de corrente, como uma fase de um medidor de energia.",
               "current_sensor": "A corrente no circuito ou na fase do aquecedor, em ampères, com o aquecedor incluído.",
-              "margin_amps": "Fica livre abaixo do limite. A resistência só volta a ligar com 1 A a mais do que isso, pelo menos um minuto depois de o circuito ter ficado cheio."
+              "margin_amps": "Fica livre abaixo do limite. A resistência volta a ligar quando couber de novo abaixo do limite menos isso, pelo menos um minuto depois de o circuito ter ficado cheio."
             }
           }
         }
